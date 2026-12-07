@@ -4,63 +4,598 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ORDEA · Consultoría de suelo y vocación inmobiliaria</title>
-<meta name="description" content="ORDEA analiza terrenos y determina su vocación inmobiliaria antes de que se comprometa una inversión. Zona Metropolitana de Guadalajara.">
+<meta name="description" content="ORDEA dice qué conviene construir en un terreno, por qué y cuánto deja; o dice que no conviene. Consultoría de suelo y vocación inmobiliaria desde Guadalajara.">
+<meta property="og:title" content="ORDEA · Antes de invertir, decide.">
+<meta property="og:description" content="Consultoría de suelo y vocación inmobiliaria. Norma, mercado, vocación y finanzas, en ese orden.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ordea.mx/">
+<meta name="theme-color" content="#1F1F1F">
+<link rel="canonical" href="https://ordea.mx/">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.className='js'</script>
 <style>
-  :root{--carbon:#1F1F1F;--marfil:#F6F4EC;--piedra:#D9D6CC;--olivo:#6B7051;--terracota:#A65E3E;--gris:#5E5D57}
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{background:var(--marfil);color:var(--carbon);font-family:Outfit,Arial,Helvetica,sans-serif;font-weight:400;display:flex;flex-direction:column;min-height:100vh}
-  header{display:flex;justify-content:space-between;align-items:center;padding:28px clamp(24px,5vw,64px);border-bottom:1px solid var(--piedra)}
-  .brand{display:flex;align-items:center;gap:20px}
-  .brand .rule{width:1px;height:40px;background:var(--carbon)}
-  .estado{font-size:13px;letter-spacing:.06em;color:var(--gris)}
-  .estado::before{content:"";display:inline-block;width:7px;height:7px;background:var(--terracota);margin-right:10px;vertical-align:1px}
-  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:64px clamp(24px,5vw,64px);max-width:1200px}
-  .descriptor{font-weight:300;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin:0 0 28px}
-  h1{font-weight:300;font-size:clamp(40px,7vw,84px);line-height:1.05;margin:0 0 32px;letter-spacing:-.01em}
-  p.lead{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:620px;margin:0;color:var(--carbon)}
-  .metodo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:64px;border-top:1px solid var(--piedra);max-width:900px}
-  .metodo div{padding:18px 20px 0 0;font-size:15px;font-weight:500}
-  .metodo span{display:block;font-size:13px;font-weight:400;color:var(--gris);margin-bottom:6px}
-  footer{background:var(--carbon);color:var(--marfil);padding:28px clamp(24px,5vw,64px);display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;font-size:14px}
-  footer a{color:var(--marfil);text-decoration:none;border-bottom:1px solid var(--gris)}
-  footer a:hover{border-color:var(--marfil)}
-  footer .datos{display:flex;flex-wrap:wrap;gap:8px 24px}
-  footer small{color:var(--piedra);font-size:13px}
-  @media (max-width:640px){.metodo{grid-template-columns:repeat(2,minmax(0,1fr))}.brand .rule,.brand .sello{display:none}.estado{display:none}}
+:root{
+  --carbon:#1F1F1F; --marfil:#F6F4EC; --piedra:#D9D6CC; --olivo:#6B7051; --terracota:#A65E3E;
+  --gris:#5E5D57; --link:#4F5440;
+  --pad:clamp(22px,5vw,72px); --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--marfil);color:var(--carbon);font-family:Outfit,Arial,Helvetica,sans-serif;font-weight:400;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--marfil);color:var(--carbon);padding:10px 14px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--terracota);outline-offset:3px}
+
+/* tipografía */
+.eyebrow{font-weight:300;font-size:13px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 28px;color:var(--gris)}
+.dark .eyebrow,.olive .eyebrow{color:var(--piedra)}
+h1,h2,h3{font-weight:300;margin:0;letter-spacing:-.01em;line-height:1.08}
+h1{font-size:clamp(44px,6.4vw,92px)}
+h2{font-size:clamp(32px,4.6vw,60px);max-width:20ch}
+h3{font-size:22px;font-weight:400;line-height:1.25;letter-spacing:0}
+p{margin:0}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.55;max-width:34em}
+.muted{color:var(--gris)}
+.dark .muted,.olive .muted{color:var(--piedra)}
+
+/* secciones */
+section{padding:clamp(72px,10vw,140px) 0}
+.dark{background:var(--carbon);color:var(--marfil)}
+.olive{background:var(--olivo);color:var(--marfil)}
+.stone{background:var(--piedra)}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.sec-head .lead{justify-self:start}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}.sec-head .lead{justify-self:start}}
+
+/* botones */
+.btn{border-radius:10px;display:inline-flex;align-items:center;gap:14px;font:500 16px/1 Outfit,Arial,sans-serif;text-decoration:none;padding:18px 26px;border:1px solid currentColor;background:transparent;cursor:pointer;transition:background .2s,color .2s}
+.btn .sq{width:7px;height:7px;background:var(--terracota)}
+.btn-solid{background:var(--carbon);color:var(--marfil);border-color:var(--carbon)}
+.btn-solid:hover{background:var(--marfil);color:var(--carbon)}
+.dark .btn-solid{background:var(--marfil);color:var(--carbon);border-color:var(--marfil)}
+.dark .btn-solid:hover{background:transparent;color:var(--marfil)}
+.btn-line:hover{background:var(--carbon);color:var(--marfil)}
+.dark .btn-line:hover{background:var(--marfil);color:var(--carbon)}
+
+/* cabecera */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--carbon);color:var(--marfil);border-bottom:1px solid #3a3a37}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:24px}
+header.top svg.logo{height:22px;width:auto;color:var(--marfil)}
+nav.main{display:flex;gap:clamp(16px,2.4vw,34px);font-size:15px}
+nav.main a{text-decoration:none;color:var(--piedra);padding:6px 0;border-bottom:1px solid transparent}
+nav.main a:hover{color:var(--marfil);border-color:var(--marfil)}
+header.top .btn{padding:12px 18px;font-size:14px}
+@media (max-width:980px){nav.main{display:none}}
+header.top .btn .s{display:none}
+@media (max-width:480px){header.top .btn span.t{display:none}header.top .btn .s{display:inline}}
+
+/* hero */
+.hero{padding:calc(68px + clamp(48px,8vw,110px)) 0 clamp(48px,6vw,90px)}
+.hero h1{max-width:13ch}
+.hero .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:end;margin-top:32px}
+.hero .lead{color:var(--piedra)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:16px}
+@media (max-width:860px){.hero .fila{grid-template-columns:1fr}}
+
+/* red de fases */
+.red{margin-top:clamp(44px,5vw,64px);border-top:1px solid #3a3a37;padding-top:28px}
+.red-cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--piedra);letter-spacing:.04em;margin-top:18px}
+.red svg.net{width:100%;height:auto;overflow:visible}
+.net text{font-family:Outfit,Arial,sans-serif;fill:var(--piedra)}
+.net .nn rect{fill:var(--carbon);stroke:var(--marfil);stroke-width:1.5;transition:fill .4s}
+.net .nn.vis rect{fill:var(--marfil)}
+.net .nn text.num{font-size:14px;letter-spacing:.1em}
+.net .nn text.nom{font-size:18px;fill:var(--marfil)}
+.net .nn.on text.nom{font-weight:500}
+.net .arc path{fill:none;stroke:#7b7a73;stroke-width:1.2;stroke-dasharray:4 5;transition:stroke .3s}
+.net .arc .head{fill:none;stroke:#7b7a73;stroke-width:1.2}
+.net .arc text{font-size:15px;fill:var(--piedra)}
+.net .arc.go path{stroke:var(--terracota);stroke-width:2;stroke-dasharray:none}
+.net .arc.go .head{stroke:var(--terracota);stroke-width:2}
+.net .base{stroke:var(--marfil);stroke-width:1}
+.net .grp line{stroke:#5a5953;stroke-width:1}
+.net .grp text{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
+#predio{transition:transform .9s cubic-bezier(.6,0,.2,1)}
+#predio rect{fill:var(--terracota)}
+.reduced #predio{transition:none}
+.lista-red{display:none;list-style:none;margin:0;padding:0}
+.lista-red li{display:flex;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid #3a3a37;color:var(--piedra);transition:color .3s}
+.lista-red li b{font-weight:300;font-size:13px;letter-spacing:.1em;width:26px}
+.lista-red li.on{color:var(--marfil)}
+.lista-red li.on::after{content:"";width:8px;height:8px;background:var(--terracota);margin-left:auto;align-self:center}
+@media (max-width:900px){.net-wrap{display:none}.lista-red{display:block}}
+
+/* el problema */
+.riesgos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--carbon)}
+.riesgos div{padding:28px 28px 8px 0}
+.riesgos div+div{padding-left:28px;border-left:1px solid var(--piedra)}
+.riesgos b{display:block;font-weight:300;font-size:13px;letter-spacing:.2em;margin-bottom:14px;color:var(--gris)}
+.riesgos p{max-width:24em}
+.ancla{margin-top:clamp(48px,7vw,96px);font-weight:300;font-size:clamp(24px,3vw,40px);line-height:1.25;max-width:26em}
+@media (max-width:760px){.riesgos{grid-template-columns:1fr}.riesgos div+div{padding-left:0;border-left:0;border-top:1px solid var(--piedra);margin-top:20px;padding-top:24px}}
+
+/* método */
+.grupo-t{display:flex;align-items:baseline;gap:20px;margin:0 0 20px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris)}
+.grupo-t::after{content:"";flex:1;height:1px;background:var(--carbon)}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--carbon);border:1px solid var(--carbon);margin-bottom:56px}
+.fase{background:var(--marfil);padding:26px 24px 30px;min-height:260px;display:flex;flex-direction:column;gap:14px}
+.fase .n{font-weight:300;font-size:13px;letter-spacing:.14em;color:var(--gris)}
+.fase h3{font-size:24px}
+.fase .q{font-size:17px;line-height:1.4;min-height:2.8em}
+.fase .e{margin-top:auto;padding-top:14px;border-top:1px solid var(--piedra);font-size:15px;color:var(--gris);line-height:1.45}
+.fase .e b{display:block;font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--carbon);margin-bottom:4px}
+.fases.sec .fase{background:#B4B79E}
+.fases.sec .fase .n,.fases.sec .fase .e{color:#2c2c29}
+.fases.sec .fase .e{border-top-color:#8f937a}
+.ingesta{display:flex;gap:20px;align-items:baseline;border:1px solid var(--carbon);padding:20px 24px;margin-bottom:56px}
+.ingesta b{font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+.regresos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.regresos div{padding-top:4px;font-size:17px}
+.regresos b{display:block;font-weight:300;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+@media (max-width:1000px){.fases{grid-template-columns:repeat(2,minmax(0,1fr))}.regresos{grid-template-columns:1fr}}
+@media (max-width:520px){.fases{grid-template-columns:1fr}.fase{min-height:0}.ingesta{flex-direction:column;gap:6px}}
+
+/* dictamen */
+.veredictos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-bottom:clamp(48px,7vw,88px)}
+.ver{padding:34px 30px 38px;min-height:280px;display:flex;flex-direction:column;gap:14px}
+.ver .k{font-weight:300;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.ver h3{font-size:clamp(30px,3.4vw,44px);font-weight:300;line-height:1.05}
+.ver p{font-size:17px;line-height:1.5;margin-top:auto}
+.ver.v1{background:var(--olivo);color:var(--marfil)}
+.ver.v2{background:var(--piedra);color:var(--carbon)}
+.ver.v3{background:#C99580;color:var(--carbon)}
+@media (max-width:860px){.veredictos{grid-template-columns:1fr}.ver{min-height:0}}
+.dos{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px)}
+@media (max-width:900px){.dos{grid-template-columns:1fr}}
+.llaves{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid #4a4a46}
+.llaves li{display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid #4a4a46}
+.llaves li b{font-weight:300;font-size:13px;letter-spacing:.14em;width:26px;color:var(--piedra)}
+.etiquetas{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tag{border:1px solid var(--piedra);padding:7px 12px;font-size:14px;color:var(--marfil)}
+.ficha{border:1px solid #5a5953;padding:26px 28px;align-self:start}
+.ficha h4{margin:0 0 4px;font-weight:300;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--piedra)}
+.ficha table{width:100%;border-collapse:collapse;margin-top:12px;font-size:16px}
+.ficha td{padding:12px 0;border-top:1px solid #4a4a46}
+.ficha td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.ficha tr:first-child td{border-top:1px solid var(--marfil)}
+.ficha .big{font-size:28px;font-weight:300;color:var(--terracota);line-height:1}
+.ficha .nota{margin-top:16px;font-size:14px;color:var(--piedra)}
+
+/* servicios */
+.serv{width:100%;border-collapse:collapse}
+.serv th{font-weight:300;font-size:13px;letter-spacing:.18em;text-transform:uppercase;text-align:left;padding:0 20px 16px 0;color:var(--piedra)}
+.serv td{padding:26px 20px 26px 0;border-top:1px solid #8d9174;vertical-align:top}
+.serv td:first-child{font-size:clamp(22px,2.4vw,32px);font-weight:300;line-height:1.15;width:30%}
+.serv td.plazo{white-space:nowrap}
+.serv-nota{margin-top:24px;font-size:15px;color:var(--piedra);max-width:46em}
+@media (max-width:760px){
+  .serv thead{display:none}
+  .serv,.serv tbody,.serv tr,.serv td{display:block;width:100%}
+  .serv tr{border-top:1px solid #8d9174;padding:22px 0}
+  .serv td{border:0;padding:3px 0}
+  .serv td:first-child{width:100%;margin-bottom:6px}
+  .serv td::before{content:attr(data-l);display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--piedra);margin-top:8px}
+  .serv td:first-child::before{display:none}
+}
+
+/* audiencias */
+.aud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--carbon);border:1px solid var(--carbon)}
+.aud div{background:var(--marfil);padding:32px 30px 34px}
+.aud h3{margin-bottom:10px;font-size:28px;font-weight:300}
+.aud .trae{color:var(--gris);font-size:16px;margin-bottom:14px}
+.aud .oir{font-size:19px;line-height:1.4;margin-bottom:18px}
+.aud .entra{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gris)}
+.aud .entra b{font-weight:500;color:var(--carbon);letter-spacing:.04em;text-transform:none;font-size:16px;margin-left:8px}
+@media (max-width:760px){.aud{grid-template-columns:1fr}}
+
+/* alcance */
+.dos-alc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,96px)}
+@media (max-width:760px){.dos-alc{grid-template-columns:1fr}}
+.alc h3{font-size:13px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+.alc ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--carbon)}
+.alc li{padding:14px 0;border-bottom:1px solid var(--piedra);font-size:17px;line-height:1.45}
+.alc li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--carbon);margin-right:14px;vertical-align:2px}
+.alc.no li::before{background:transparent;border:1px solid var(--carbon)}
+.ia{margin-top:48px;max-width:46em;font-size:19px;line-height:1.55;border-left:1px solid var(--carbon);padding-left:22px}
+
+/* nosotros */
+.nos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:12px}
+.nos div{border-top:1px solid var(--piedra);padding-top:18px}
+.nos h3{font-size:24px;font-weight:300;margin-bottom:10px;color:var(--marfil)}
+.nos p{font-size:17px;color:var(--piedra)}
+@media (max-width:860px){.nos{grid-template-columns:1fr}}
+.firma-bloque{margin-top:clamp(48px,7vw,88px);display:flex;gap:22px;align-items:center;border-top:1px solid #4a4a46;padding-top:28px}
+.firma-bloque svg{width:46px;height:46px;flex:none}
+.firma-bloque svg g{stroke:var(--marfil)}
+.firma-bloque p{font-size:16px;color:var(--piedra);max-width:40em}
+.firma-bloque b{color:var(--marfil);font-weight:500}
+
+/* contacto */
+.contacto{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px)}
+@media (max-width:900px){.contacto{grid-template-columns:1fr}}
+.datos{margin-top:36px;font-size:18px;line-height:1.9}
+.datos a{color:var(--link);text-underline-offset:4px}
+form{display:grid;gap:0;border-top:1px solid var(--carbon)}
+.f{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center;border-bottom:1px solid var(--piedra);padding:6px 0}
+.f label{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.f input,.f select{font:400 19px/1.3 Outfit,Arial,sans-serif;color:var(--carbon);background:transparent;border:0;padding:16px 0;width:100%;border-radius:0}
+.f input::placeholder{color:#8a8880}
+.f:focus-within{border-bottom-color:var(--carbon)}
+.f input:focus-visible,.f select:focus-visible{outline:none}
+@media (max-width:560px){.f{grid-template-columns:1fr;gap:0}.f label{padding-top:10px}}
+.enviar{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:30px}
+.aviso{font-size:14px;color:var(--gris);max-width:30em}
+#ok{margin-top:18px;font-size:16px;display:none;border:1px solid var(--carbon);padding:14px 18px}
+
+/* pie */
+footer{background:var(--carbon);color:var(--marfil);padding:44px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;font-size:15px}
+footer svg.logo{height:20px;width:auto;color:var(--marfil)}
+footer a{text-decoration:none;border-bottom:1px solid var(--gris)}
+footer .d{display:flex;flex-wrap:wrap;gap:6px 26px}
+footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid #3a3a37;padding-top:20px;margin-top:6px}
+
+/* aparición */
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand">
-    <svg width="140" height="24" viewBox="-2 -2 718 124" role="img" aria-label="ORDEA"><g fill="none" stroke="#1F1F1F" stroke-width="9"><circle cx="60" cy="60" r="55.50"/><path d="M160.50 120 V4.50 H243.75 A27.75 27.75 0 0 1 243.75 60.00 H160.50 M230.00 60.00 L272.00 120"/><path d="M316.50 4.50 H372.00 A55.50 55.50 0 0 1 372.00 115.50 H316.50 Z"/><path d="M468 4.50 H558 M468 60 H545.40 M468 115.50 H558"/></g><polygon points="594.00,120.00 654.00,0.00 714.00,120.00 703.94,120.00 654.00,20.12 604.06,120.00" fill="#1F1F1F"/></svg>
-    <span class="rule" aria-hidden="true"></span>
-    <svg class="sello" width="34" height="34" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="#1F1F1F" stroke-width="1.7"><path d="M10.16 68.40 L46.02 47.70 L46.02 6.30"/><path d="M10.16 63.69 L41.93 45.34 L41.93 8.66"/><path d="M10.16 58.97 L37.85 42.98 L37.85 11.02"/><path d="M10.16 54.26 L33.77 40.63 L33.77 13.37"/><path d="M10.16 49.54 L29.68 38.27 L29.68 15.73"/><path d="M10.16 44.83 L25.60 35.91 L25.60 18.09"/><path d="M10.16 40.11 L21.52 33.55 L21.52 20.45"/><path d="M10.16 35.40 L17.43 31.20 L17.43 22.80"/><path d="M10.16 30.68 L13.35 28.84 L13.35 25.16"/><path d="M85.85 75.30 L50.00 54.60 L14.15 75.30"/><path d="M81.77 77.66 L50.00 59.31 L18.23 77.66"/><path d="M77.69 80.02 L50.00 64.03 L22.31 80.02"/><path d="M73.60 82.37 L50.00 68.75 L26.40 82.37"/><path d="M69.52 84.73 L50.00 73.46 L30.48 84.73"/><path d="M65.44 87.09 L50.00 78.18 L34.56 87.09"/><path d="M61.35 89.44 L50.00 82.89 L38.65 89.44"/><path d="M57.27 91.80 L50.00 87.60 L42.73 91.80"/><path d="M53.19 94.16 L50.00 92.32 L46.81 94.16"/><path d="M53.98 6.30 L53.98 47.70 L89.84 68.40"/><path d="M58.07 8.66 L58.07 45.34 L89.84 63.69"/><path d="M62.15 11.02 L62.15 42.98 L89.84 58.97"/><path d="M66.23 13.37 L66.23 40.63 L89.84 54.26"/><path d="M70.32 15.73 L70.32 38.27 L89.84 49.54"/><path d="M74.40 18.09 L74.40 35.91 L89.84 44.83"/><path d="M78.48 20.44 L78.48 33.55 L89.84 40.11"/><path d="M82.57 22.80 L82.57 31.20 L89.84 35.40"/><path d="M86.65 25.16 L86.65 28.84 L89.84 30.68"/></g></svg>
+<a class="skip" href="#contacto">Ir al contacto</a>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#inicio" aria-label="ORDEA, inicio"><svg class="logo" viewBox="-2 -2 718 124" role="img" aria-label="ORDEA"><g fill="none" stroke="currentColor" stroke-width="9"><circle cx="60" cy="60" r="55.50"/><path d="M160.50 120 V4.50 H243.75 A27.75 27.75 0 0 1 243.75 60.00 H160.50 M230.00 60.00 L272.00 120"/><path d="M316.50 4.50 H372.00 A55.50 55.50 0 0 1 372.00 115.50 H316.50 Z"/><path d="M468 4.50 H558 M468 60 H545.40 M468 115.50 H558"/></g><polygon points="594.00,120.00 654.00,0.00 714.00,120.00 703.94,120.00 654.00,20.12 604.06,120.00" fill="currentColor"/></svg></a>
+    <nav class="main" aria-label="Principal">
+      <a href="#metodo">Método</a>
+      <a href="#dictamen">Dictamen</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#para-quien">Para quién</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <a class="btn btn-solid" href="#contacto" style="background:var(--marfil);color:var(--carbon);border-color:var(--marfil)"><span class="t">Enviar mi terreno</span><span class="s">Mi terreno</span><i class="sq" aria-hidden="true"></i></a>
   </div>
-  <span class="estado">SITIO EN CONSTRUCCIÓN</span>
 </header>
-<main>
-  <p class="descriptor">Consultoría de suelo y vocación inmobiliaria</p>
-  <h1>Antes de invertir,<br>decide.</h1>
-  <p class="lead">Analizamos terrenos y determinamos su vocación inmobiliaria antes de que se comprometa una inversión. Qué conviene construir, por qué y cuánto deja; o que no conviene.</p>
-  <div class="metodo" aria-label="Método">
-    <div><span>01</span>Norma</div>
-    <div><span>02</span>Mercado</div>
-    <div><span>03</span>Vocación</div>
-    <div><span>04</span>Finanzas</div>
+
+<main id="inicio">
+
+<!-- 1. LA DUDA -->
+<section class="hero dark" style="padding-top:0">
+  <div class="wrap" style="padding-top:calc(68px + clamp(40px,6vw,76px))">
+    <p class="eyebrow">Consultoría de suelo y vocación inmobiliaria</p>
+    <h1>Antes de invertir, decide.</h1>
+    <div class="fila">
+      <p class="lead">ORDEA dice qué conviene construir en un terreno, por qué y cuánto deja; o dice que no conviene.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#contacto">Enviar los datos de mi terreno <i class="sq" aria-hidden="true"></i></a>
+        <a class="btn btn-line" href="#metodo">Ver el método</a>
+      </div>
+    </div>
+
+    <div class="red" aria-label="El método en ocho fases, con tres regresos">
+      <div class="net-wrap">
+        <svg class="net" viewBox="0 96 1200 300" role="img" aria-label="Un predio recorre ocho fases: normatividad, mercado, vocación, finanzas, narrativa, capital, marketing y obra. Cuando algo no cuadra, regresa a la fase anterior que lo corrige.">
+          <!-- regresos -->
+          <g class="arc" id="arcC"><path d="M960,242 C960,110 235,110 235,242"/><path class="head" d="M229,232 L235,244 L241,232"/><text x="597" y="124" text-anchor="middle">La venta no absorbe: regresa a mercado</text></g>
+          <g class="arc" id="arcA"><path d="M380,242 C380,150 90,150 90,242"/><path class="head" d="M84,232 L90,244 L96,232"/><text x="235" y="164" text-anchor="middle">El uso cambia: regresa a la norma</text></g>
+          <g class="arc" id="arcB"><path d="M525,242 C525,185 380,185 380,242"/><path class="head" d="M374,232 L380,244 L386,232"/><text x="452" y="204" text-anchor="middle">Los números no cierran</text></g>
+          <line class="base" x1="90" y1="250" x2="1105" y2="250"/>
+          <g id="nodos"></g>
+          <g class="grp">
+            <line x1="70" y1="352" x2="545" y2="352"/><text x="70" y="380">Dictamen</text>
+            <line x1="650" y1="352" x2="1125" y2="352"/><text x="650" y="380">Del dictamen a la obra</text>
+          </g>
+          <g id="predio" style="transform:translate(84px,244px)"><rect width="12" height="12"/></g>
+        </svg>
+      </div>
+      <ol class="lista-red" id="listaRed" aria-hidden="true"></ol>
+      <div class="red-cap"><span>Predio ilustrativo. Cifras entre corchetes: [000] m².</span><span id="estadoRed" aria-live="off"></span></div>
+    </div>
   </div>
+</section>
+
+<!-- 2. EL RIESGO -->
+<section id="problema">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">El riesgo</p><h2 class="rv">No todo lo que se puede construir conviene construir.</h2></div>
+      <p class="lead rv">Decidir por intuición sale caro. Casi siempre el costo aparece después de comprar, de diseñar o de empezar a construir.</p>
+    </div>
+    <div class="riesgos rv">
+      <div><b>01</b><p>Tipologías saturadas: se construye lo que ya hay demasiado y se vende a un ritmo que nadie calculó.</p></div>
+      <div><b>02</b><p>Proyectos que no cierran: el terreno costó lo que costó y los números no alcanzan para lo que se puede edificar.</p></div>
+      <div><b>03</b><p>Capital detenido: meses de intereses y de espera por una decisión que se pudo tomar antes.</p></div>
+    </div>
+    <p class="ancla rv">La norma dice qué se puede construir. El mercado dice qué se absorbe. Los números dicen si conviene.</p>
+  </div>
+</section>
+
+<!-- 3. EL ORDEN -->
+<section id="metodo" class="stone">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">El método</p><h2 class="rv">Ocho fases, en orden fijo.</h2></div>
+      <p class="lead rv">Cada fase entrega a la siguiente. Las cuatro primeras producen el dictamen; las cuatro últimas llevan el proyecto viable hasta la obra.</p>
+    </div>
+
+    <div class="ingesta rv"><b>Fase 0 · Ingesta</b><span>¿Tomamos el encargo y con qué alcance? Se abre la ficha viva del predio: dirección, superficie y precio.</span></div>
+
+    <p class="grupo-t">Fases 1 a 4 · El dictamen</p>
+    <div class="fases rv">
+      <article class="fase"><span class="n">01</span><h3>Normatividad</h3><p class="q">¿Qué se puede construir?</p><p class="e"><b>Entrega</b>Usos, COS, CUS, alturas, restricciones y cabida.</p></article>
+      <article class="fase"><span class="n">02</span><h3>Mercado</h3><p class="q">¿Qué se absorbe y a qué precio?</p><p class="e"><b>Entrega</b>Comparables, precio por m², absorción y competencia.</p></article>
+      <article class="fase"><span class="n">03</span><h3>Vocación</h3><p class="q">¿Qué conviene construir aquí?</p><p class="e"><b>Entrega</b>Uso recomendado y programa arquitectónico.</p></article>
+      <article class="fase"><span class="n">04</span><h3>Finanzas</h3><p class="q">¿Cuánto deja?</p><p class="e"><b>Entrega</b>Proforma que empieza por el terreno, utilidad, TIR y escenarios.</p></article>
+    </div>
+
+    <p class="grupo-t">Fases 5 a 8 · Del dictamen a la obra</p>
+    <div class="fases sec rv">
+      <article class="fase"><span class="n">05</span><h3>Narrativa</h3><p class="q">¿Cómo se cuenta el proyecto?</p><p class="e"><b>Entrega</b>Concepto, nombre y argumento para inversionistas.</p></article>
+      <article class="fase"><span class="n">06</span><h3>Capital</h3><p class="q">¿Cómo se financia?</p><p class="e"><b>Entrega</b>Estructura de capital y carpeta para comité, banco o socio.</p></article>
+      <article class="fase"><span class="n">07</span><h3>Marketing</h3><p class="q">¿Cómo se vende?</p><p class="e"><b>Entrega</b>Estrategia comercial y de preventa.</p></article>
+      <article class="fase"><span class="n">08</span><h3>Obra</h3><p class="q">¿Cómo se construye en tiempo y costo?</p><p class="e"><b>Entrega</b>Programa, presupuesto y supervisión contra el modelo.</p></article>
+    </div>
+
+    <p class="grupo-t">Las fases se comunican</p>
+    <div class="regresos rv">
+      <div><b>Regreso 1</b>Si la vocación propone un uso distinto, regresa a Normatividad para verificarlo.</div>
+      <div><b>Regreso 2</b>Si los números no cierran, Finanzas regresa a Vocación para ajustar el programa.</div>
+      <div><b>Regreso 3</b>Si la estrategia comercial no encaja con lo que el mercado absorbe, Marketing regresa a Mercado.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EL DICTAMEN -->
+<section id="dictamen" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">El dictamen</p><h2 class="rv">Tres palabras, una decisión.</h2></div>
+      <p class="lead rv">Después de la fase 4, el dictamen dice viable, requiere ajuste o no viable. Si no es viable, ahí se detiene y el cliente ahorra el resto.</p>
+    </div>
+
+    <div class="veredictos rv">
+      <div class="ver v1"><span class="k">Dictamen</span><h3>Viable</h3><p>Norma, mercado y números coinciden. Avanza con condiciones declaradas.</p></div>
+      <div class="ver v2"><span class="k">Dictamen</span><h3>Requiere ajuste</h3><p>Hay camino. Se dice qué cambiar y se vuelve a probar.</p></div>
+      <div class="ver v3"><span class="k">Dictamen</span><h3>No viable</h3><p>Ninguna hipótesis sostiene el riesgo. Se recomienda detener, y eso también es un resultado.</p></div>
+    </div>
+
+    <div class="dos">
+      <div class="rv">
+        <h3 style="font-size:clamp(24px,2.6vw,34px);font-weight:300;line-height:1.2;max-width:22em">Es viable cuando abren cuatro llaves, también en el escenario conservador.</h3>
+        <ul class="llaves">
+          <li><b>01</b>Legal-urbana</li>
+          <li><b>02</b>Comercial</li>
+          <li><b>03</b>Física</li>
+          <li><b>04</b>Financiera</li>
+        </ul>
+        <div class="etiquetas" aria-label="Etiquetas de certeza">
+          <span class="tag">Verificado</span><span class="tag">[Supuesto]</span><span class="tag">Por confirmar</span>
+        </div>
+        <p class="muted" style="margin-top:18px;font-size:16px;max-width:34em">Cada dato dice de dónde viene. Lo verificado lleva fuente y fecha; un supuesto sirve para decidir si seguir, no para comprometer recursos.</p>
+      </div>
+      <div class="ficha rv" role="group" aria-label="Ficha de predio ilustrativo">
+        <h4>Ficha de predio ilustrativo</h4>
+        <table>
+          <tr><td>Terreno</td><td class="big">$[000]</td></tr>
+          <tr><td>Superficie</td><td>[000] m²</td></tr>
+          <tr><td>COS · CUS</td><td>[0.00] · [supuesto]</td></tr>
+          <tr><td>m² vendibles</td><td>[000] m²</td></tr>
+          <tr><td>Absorción mensual</td><td>[00] unidades</td></tr>
+          <tr><td>Dictamen</td><td>[viable / requiere ajuste / no viable]</td></tr>
+        </table>
+        <p class="nota">Ejemplo de formato. La ficha de cada predio lleva fuente y fecha en cada cifra.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. LA PUERTA -->
+<section id="servicios" class="olive">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Servicios</p><h2 class="rv">Cuatro formas de contratar. Cada una termina en una decisión.</h2></div>
+      <p class="lead rv">Se contrata por predio y según el alcance. Se empieza por lo que el terreno necesita hoy.</p>
+    </div>
+    <table class="serv rv">
+      <thead><tr><th scope="col">Servicio</th><th scope="col">Para quién</th><th scope="col">Termina en</th><th scope="col">Plazo propuesto</th></tr></thead>
+      <tbody>
+        <tr><td>Lectura de predio</td><td data-l="Para quién">Dueño de terreno</td><td data-l="Termina en">Seguir, ajustar o detener</td><td class="plazo" data-l="Plazo propuesto">2 semanas</td></tr>
+        <tr><td>Dictamen de vocación</td><td data-l="Para quién">Desarrollador, inversionista</td><td data-l="Termina en">Qué desarrollar y en qué condiciones</td><td class="plazo" data-l="Plazo propuesto">5 a 6 semanas</td></tr>
+        <tr><td>Segunda opinión</td><td data-l="Para quién">Inversionista, family office</td><td data-l="Termina en">Entrar, renegociar o pasar</td><td class="plazo" data-l="Plazo propuesto">2 a 3 semanas</td></tr>
+        <tr><td>Dirección de desarrollo</td><td data-l="Para quién">Dueño con proyecto viable</td><td data-l="Termina en">Con quién, cuándo y cómo ejecutar</td><td class="plazo" data-l="Plazo propuesto">Mensual por etapas</td></tr>
+      </tbody>
+    </table>
+    <p class="serv-nota rv">Honorarios por predio, según alcance. Los plazos dependen de la información disponible.</p>
+  </div>
+</section>
+
+<!-- 6. PARA QUIÉN -->
+<section id="para-quien">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Para quién</p><h2 class="rv">La misma pregunta, cuatro puntos de partida.</h2></div>
+      <p class="lead rv">¿Qué hago con este terreno? Llega el propietario, el desarrollador, el inversionista y quien tiene un encargo.</p>
+    </div>
+    <div class="aud rv">
+      <div><h3>Propietario privado</h3><p class="trae">Trae un terreno heredado o comprado, sin plan.</p><p class="oir">Qué vale su terreno según lo que se puede hacer en él.</p><p class="entra">Entra por <b>Lectura de predio</b></p></div>
+      <div><h3>Inversionista</h3><p class="trae">Trae capital y varias opciones sobre la mesa.</p><p class="oir">Números verificables antes de comprometer.</p><p class="entra">Entra por <b>Segunda opinión</b></p></div>
+      <div><h3>Desarrollador</h3><p class="trae">Trae un predio en evaluación o un proyecto atorado.</p><p class="oir">Si la tipología que piensa se absorbe, o cuál sí.</p><p class="entra">Entra por <b>Dictamen de vocación</b></p></div>
+      <div><h3>Constructor o institución</h3><p class="trae">Trae un encargo que necesita dirección.</p><p class="oir">Quién lleva el proyecto de la norma a la obra.</p><p class="entra">Entra por <b>Dirección de desarrollo</b></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. ALCANCE -->
+<section id="alcance" class="stone">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Alcance</p><h2 class="rv">Un dictamen no sustituye un avalúo ni una licencia.</h2></div>
+      <p class="lead rv">Estos límites van escritos en cada propuesta.</p>
+    </div>
+    <div class="dos-alc rv">
+      <div class="alc"><h3>Entregamos</h3>
+        <ul>
+          <li>Un dictamen con razones, riesgos y supuestos a la vista.</li>
+          <li>Cabida y escenarios comparables.</li>
+          <li>Un modelo que empieza por el valor del terreno.</li>
+          <li>La recomendación de no construir cuando corresponde.</li>
+        </ul>
+      </div>
+      <div class="alc no"><h3>No sustituimos ni garantizamos</h3>
+        <ul>
+          <li>Avalúo oficial de un perito registrado.</li>
+          <li>Dictamen legal, fiscal o notarial.</li>
+          <li>Licencias y autorizaciones de la autoridad.</li>
+          <li>Estudios de suelo, estructura o ambientales.</li>
+          <li>Ventas, plusvalía o rendimiento.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="ia rv">La inteligencia artificial acelera la investigación y los escenarios. El criterio, la verificación y la firma son de personas responsables.</p>
+  </div>
+</section>
+
+<!-- 8. NOSOTROS -->
+<section id="nosotros" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="eyebrow">Nosotros</p><h2 class="rv">Independientes, con base en Guadalajara.</h2></div>
+      <p class="lead rv">ORDEA firma consultoría y promotoría de proyectos inmobiliarios. Trabaja desde la Zona Metropolitana de Guadalajara y atiende proyectos en todo México.</p>
+    </div>
+    <div class="nos rv">
+      <div><h3>Independencia</h3><p>Si participamos como promotores, lo declaramos por escrito. El dictamen no depende de que el proyecto se haga.</p></div>
+      <div><h3>Territorio</h3><p>La normatividad se valida municipio por municipio, en la fuente oficial. Cada plaza nueva se estudia antes de ofrecerse.</p></div>
+      <div><h3>Criterio</h3><p>Habla poco y argumenta con datos: la conclusión primero, la cifra después, cada dato con su fuente.</p></div>
+    </div>
+    <div class="firma-bloque rv">
+      <svg class="sello" width="34" height="34" viewBox="0 0 100 100" fill="none" aria-hidden="true"><g stroke="#1F1F1F" stroke-width="1.7"><path d="M10.16 68.40 L46.02 47.70 L46.02 6.30"/><path d="M10.16 63.69 L41.93 45.34 L41.93 8.66"/><path d="M10.16 58.97 L37.85 42.98 L37.85 11.02"/><path d="M10.16 54.26 L33.77 40.63 L33.77 13.37"/><path d="M10.16 49.54 L29.68 38.27 L29.68 15.73"/><path d="M10.16 44.83 L25.60 35.91 L25.60 18.09"/><path d="M10.16 40.11 L21.52 33.55 L21.52 20.45"/><path d="M10.16 35.40 L17.43 31.20 L17.43 22.80"/><path d="M10.16 30.68 L13.35 28.84 L13.35 25.16"/><path d="M85.85 75.30 L50.00 54.60 L14.15 75.30"/><path d="M81.77 77.66 L50.00 59.31 L18.23 77.66"/><path d="M77.69 80.02 L50.00 64.03 L22.31 80.02"/><path d="M73.60 82.37 L50.00 68.75 L26.40 82.37"/><path d="M69.52 84.73 L50.00 73.46 L30.48 84.73"/><path d="M65.44 87.09 L50.00 78.18 L34.56 87.09"/><path d="M61.35 89.44 L50.00 82.89 L38.65 89.44"/><path d="M57.27 91.80 L50.00 87.60 L42.73 91.80"/><path d="M53.19 94.16 L50.00 92.32 L46.81 94.16"/><path d="M53.98 6.30 L53.98 47.70 L89.84 68.40"/><path d="M58.07 8.66 L58.07 45.34 L89.84 63.69"/><path d="M62.15 11.02 L62.15 42.98 L89.84 58.97"/><path d="M66.23 13.37 L66.23 40.63 L89.84 54.26"/><path d="M70.32 15.73 L70.32 38.27 L89.84 49.54"/><path d="M74.40 18.09 L74.40 35.91 L89.84 44.83"/><path d="M78.48 20.44 L78.48 33.55 L89.84 40.11"/><path d="M82.57 22.80 L82.57 31.20 L89.84 35.40"/><path d="M86.65 25.16 L86.65 28.84 L89.84 30.68"/></g></svg>
+      <p>Este método ha sido probado por <b>Trópico de Arquitectura</b>, donde se comprende el contexto, se entiende el negocio y se crea arquitectura.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. CONTACTO -->
+<section id="contacto">
+  <div class="wrap contacto">
+    <div>
+      <p class="eyebrow">Contacto</p>
+      <h2 class="rv" style="max-width:12ch">¿Qué conviene construir en tu terreno?</h2>
+      <p class="lead rv" style="margin-top:24px">Empecemos con tres datos: dirección, superficie y precio. Con eso te decimos por dónde empezar y si conviene seguir.</p>
+      <p class="datos rv"><a href="tel:+523311557444">33 11 55 74 44</a><br><a href="mailto:contacto@ordea.mx">contacto@ordea.mx</a><br><span class="muted">Zona Metropolitana de Guadalajara, Jalisco</span></p>
+    </div>
+    <div class="rv">
+      <form id="form" novalidate>
+        <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre"></div>
+        <div class="f"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" required placeholder="33 0000 0000"></div>
+        <div class="f"><label for="ubic">Ubicación del predio</label><input id="ubic" name="ubic" required placeholder="Calle, colonia y municipio"></div>
+        <div class="f"><label for="sup">Superficie aprox.</label><input id="sup" name="sup" inputmode="decimal" placeholder="m²"></div>
+        <div class="f"><label for="precio">Precio de referencia</label><input id="precio" name="precio" placeholder="Si lo tienes (opcional)"></div>
+        <div class="f"><label for="quien">Soy</label>
+          <select id="quien" name="quien">
+            <option value="">Elige una opción</option>
+            <option>Propietario del terreno</option>
+            <option>Desarrollador o constructor</option>
+            <option>Inversionista</option>
+            <option>Institución o empresa</option>
+          </select>
+        </div>
+        <div class="enviar">
+          <button class="btn btn-solid" type="submit">Enviar los datos de mi terreno <i class="sq" aria-hidden="true"></i></button>
+          <p class="aviso">Se abre tu correo con los datos listos para enviar a contacto@ordea.mx. No pedimos documentos en este primer paso.</p>
+        </div>
+        <p id="ok" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
+
 <footer>
-  <div class="datos">
-    <span>Arq. Olmo Bonilla</span>
-    <a href="tel:+523311557444">33 11 55 74 44</a>
-    <a href="mailto:olmo@ordea.mx">olmo@ordea.mx</a>
+  <div class="wrap">
+    <svg class="logo" viewBox="-2 -2 718 124" role="img" aria-label="ORDEA"><g fill="none" stroke="currentColor" stroke-width="9"><circle cx="60" cy="60" r="55.50"/><path d="M160.50 120 V4.50 H243.75 A27.75 27.75 0 0 1 243.75 60.00 H160.50 M230.00 60.00 L272.00 120"/><path d="M316.50 4.50 H372.00 A55.50 55.50 0 0 1 372.00 115.50 H316.50 Z"/><path d="M468 4.50 H558 M468 60 H545.40 M468 115.50 H558"/></g><polygon points="594.00,120.00 654.00,0.00 714.00,120.00 703.94,120.00 654.00,20.12 604.06,120.00" fill="currentColor"/></svg>
+    <div class="d">
+      <a href="tel:+523311557444">33 11 55 74 44</a>
+      <a href="mailto:contacto@ordea.mx">contacto@ordea.mx</a>
+    </div>
+    <small>ORDEA · Consultoría de suelo y vocación inmobiliaria · Zona Metropolitana de Guadalajara, Jalisco. Los ejemplos de esta página usan predios ilustrativos y cifras entre corchetes.</small>
   </div>
-  <small>Zona Metropolitana de Guadalajara, Jalisco</small>
 </footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)document.documentElement.classList.add('reduced');
+
+  /* aparición al hacer scroll */
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){io.observe(el)});
+  } else { rv.forEach(function(el){el.classList.add('in')}); }
+
+  /* red de fases */
+  var F=['Normatividad','Mercado','Vocación','Finanzas','Narrativa','Capital','Marketing','Obra'];
+  var X=[90,235,380,525,670,815,960,1105];
+  var nodos=document.getElementById('nodos'), lista=document.getElementById('listaRed');
+  var ns='http://www.w3.org/2000/svg', g=[];
+  F.forEach(function(n,i){
+    var el=document.createElementNS(ns,'g'); el.setAttribute('class','nn');
+    el.innerHTML='<rect x="'+(X[i]-8)+'" y="242" width="16" height="16"/><text class="num" x="'+X[i]+'" y="286" text-anchor="middle">0'+(i+1)+'</text><text class="nom" x="'+X[i]+'" y="310" text-anchor="middle">'+n+'</text>';
+    nodos.appendChild(el); g.push(el);
+    var li=document.createElement('li'); li.innerHTML='<b>0'+(i+1)+'</b><span>'+n+'</span>'; lista.appendChild(li);
+  });
+  var li=lista.children, predio=document.getElementById('predio'), est=document.getElementById('estadoRed');
+  var arcs={'3>1':document.getElementById('arcA'),'4>3':document.getElementById('arcB'),'7>2':document.getElementById('arcC')};
+  var mensajes={'3>1':'El uso cambia: regresa a la norma','4>3':'Los números no cierran: regresa a vocación','7>2':'La venta no absorbe: regresa a mercado'};
+  var seq=[1,2,3,1,2,3,4,3,4,5,6,7,2,3,4,5,6,7,8];
+  var visited={};
+  function paint(cur,key){
+    g.forEach(function(el,i){var n=i+1;el.classList.toggle('vis',!!visited[n]);el.classList.toggle('on',n===cur)});
+    for(var k=0;k<li.length;k++)li[k].classList.toggle('on',k+1===cur);
+    predio.style.transform='translate('+(X[cur-1]-6)+'px,244px)';
+    Object.keys(arcs).forEach(function(k){arcs[k].classList.toggle('go',k===key)});
+    est.textContent=key?mensajes[key]:'Fase '+cur+' de 8 · '+F[cur-1];
+  }
+  var idx=0;
+  function step(){
+    var cur=seq[idx], prev=idx>0?seq[idx-1]:0, key=prev>cur?(prev+'>'+cur):null;
+    if(idx===0)visited={};
+    visited[cur]=true;
+    if(key&&!arcs[key])key=null;
+    paint(cur,key);
+    idx=(idx+1)%seq.length;
+  }
+  if(reduce){ for(var i=1;i<=8;i++)visited[i]=true; paint(8,null); est.textContent='Las ocho fases, con tres regresos'; }
+  else { step(); setInterval(step,1500); }
+
+  /* formulario: abre el correo con los datos */
+  var form=document.getElementById('form'), ok=document.getElementById('ok');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return (document.getElementById(id).value||'').trim()};
+    if(!v('nombre')||!v('tel')||!v('ubic')){
+      ok.style.display='block'; ok.textContent='Faltan nombre, teléfono y ubicación del predio para poder empezar.'; return;
+    }
+    var cuerpo=['Hola, quiero que revisen un terreno.','',
+      'Nombre: '+v('nombre'),'Teléfono: '+v('tel'),'Ubicación del predio: '+v('ubic'),
+      'Superficie aproximada: '+(v('sup')||'[por definir]'),
+      'Precio de referencia: '+(v('precio')||'[por definir]'),
+      'Soy: '+(document.getElementById('quien').value||'[sin indicar]')].join('\n');
+    var url='mailto:contacto@ordea.mx?subject='+encodeURIComponent('Terreno: '+v('ubic'))+'&body='+encodeURIComponent(cuerpo);
+    ok.style.display='block'; ok.textContent='Abrimos tu correo con los datos listos. Si no se abrió, escribe a contacto@ordea.mx.';
+    window.location.href=url;
+  });
+})();
+</script>
 </body>
 </html>
