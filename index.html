@@ -491,7 +491,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       <p class="eyebrow">Contacto</p>
       <h2 class="rv" style="max-width:12ch">¿Qué conviene construir en tu terreno?</h2>
       <p class="lead rv" style="margin-top:24px">Empecemos con tres datos: dirección, superficie y precio. Con eso te decimos por dónde empezar y si conviene seguir.</p>
-      <p class="datos rv"><a href="tel:+523311557444">33 11 55 74 44</a><br><a href="mailto:contacto@ordea.mx">contacto@ordea.mx</a><br><span class="muted">Zona Metropolitana de Guadalajara, Jalisco</span></p>
+      <p class="datos rv"><a data-oc="tel" href="#contacto">Ver teléfono</a><br><a data-oc="mail" href="#contacto">Ver correo</a><br><span class="muted">Zona Metropolitana de Guadalajara, Jalisco</span></p>
     </div>
     <div class="rv">
       <form id="form" novalidate>
@@ -511,7 +511,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
         </div>
         <div class="enviar">
           <button class="btn btn-solid" type="submit">Enviar los datos de mi terreno <i class="sq" aria-hidden="true"></i></button>
-          <p class="aviso">Se abre tu correo con los datos listos para enviar a contacto@ordea.mx. No pedimos documentos en este primer paso.</p>
+          <p class="aviso">Se abre tu correo con los datos listos para enviar a <span data-oc="txt">nuestro correo de contacto</span>. No pedimos documentos en este primer paso.</p>
         </div>
         <p id="ok" role="status"></p>
       </form>
@@ -524,8 +524,8 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   <div class="wrap">
     <svg class="logo" viewBox="-2 -2 718 124" role="img" aria-label="ORDEA"><g fill="none" stroke="currentColor" stroke-width="9"><circle cx="60" cy="60" r="55.50"/><path d="M160.50 120 V4.50 H243.75 A27.75 27.75 0 0 1 243.75 60.00 H160.50 M230.00 60.00 L272.00 120"/><path d="M316.50 4.50 H372.00 A55.50 55.50 0 0 1 372.00 115.50 H316.50 Z"/><path d="M468 4.50 H558 M468 60 H545.40 M468 115.50 H558"/></g><polygon points="594.00,120.00 654.00,0.00 714.00,120.00 703.94,120.00 654.00,20.12 604.06,120.00" fill="currentColor"/></svg>
     <div class="d">
-      <a href="tel:+523311557444">33 11 55 74 44</a>
-      <a href="mailto:contacto@ordea.mx">contacto@ordea.mx</a>
+      <a data-oc="tel" href="#contacto">Ver teléfono</a>
+      <a data-oc="mail" href="#contacto">Ver correo</a>
     </div>
     <small>ORDEA · Consultoría de suelo y vocación inmobiliaria · Zona Metropolitana de Guadalajara, Jalisco. Los ejemplos de esta página usan predios ilustrativos y cifras entre corchetes.</small>
   </div>
@@ -535,6 +535,18 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)document.documentElement.classList.add('reduced');
+
+  /* contacto: se arma en el navegador para que no quede como texto en el código */
+  var C=function(a){return String.fromCharCode.apply(null,a)};
+  var MAIL=C([99,111,110,116,97,99,116,111])+C([64])+C([111,114,100,101,97])+C([46,109,120]);
+  var D=['33','11','55','74','44'];
+  var TEL=D.join(' '), TELH='+52'+D.join('');
+  document.querySelectorAll('[data-oc]').forEach(function(el){
+    var k=el.getAttribute('data-oc');
+    if(k==='mail'){el.textContent=MAIL;el.href='mailto:'+MAIL}
+    else if(k==='tel'){el.textContent=TEL;el.href='tel:'+TELH}
+    else if(k==='txt'){el.textContent=MAIL}
+  });
 
   /* aparición al hacer scroll */
   var rv=document.querySelectorAll('.rv');
@@ -591,8 +603,8 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       'Superficie aproximada: '+(v('sup')||'[por definir]'),
       'Precio de referencia: '+(v('precio')||'[por definir]'),
       'Soy: '+(document.getElementById('quien').value||'[sin indicar]')].join('\n');
-    var url='mailto:contacto@ordea.mx?subject='+encodeURIComponent('Terreno: '+v('ubic'))+'&body='+encodeURIComponent(cuerpo);
-    ok.style.display='block'; ok.textContent='Abrimos tu correo con los datos listos. Si no se abrió, escribe a contacto@ordea.mx.';
+    var url='mailto:'+MAIL+'?subject='+encodeURIComponent('Terreno: '+v('ubic'))+'&body='+encodeURIComponent(cuerpo);
+    ok.style.display='block'; ok.textContent='Abrimos tu correo con los datos listos. Si no se abrió, escribe a '+MAIL+'.';
     window.location.href=url;
   });
 })();
