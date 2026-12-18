@@ -121,7 +121,24 @@ header.top .btn .s{display:none}
 .lista-red li b{font-weight:300;font-size:13px;letter-spacing:.1em;width:26px}
 .lista-red li.on{color:var(--marfil)}
 .lista-red li.on::after{content:"";width:8px;height:8px;background:var(--terracota);margin-left:auto;align-self:center}
-@media (max-width:900px){.net-wrap{display:none}.lista-red{display:block}}
+.netv{display:none;width:100%;max-width:420px;height:auto;overflow:visible}
+.netv text{font-family:Outfit,Arial,sans-serif;fill:var(--piedra)}
+.netv .nn rect{fill:var(--carbon);stroke:var(--marfil);stroke-width:1.5;transition:fill .4s}
+.netv .nn.vis rect{fill:var(--marfil)}
+.netv .nn text.num{font-size:13px;letter-spacing:.1em}
+.netv .nn text.nom{font-size:19px;fill:var(--marfil)}
+.netv .nn.on text.nom{font-weight:500}
+.netv .arc path{fill:none;stroke:#7b7a73;stroke-width:1.2;stroke-dasharray:4 5}
+.netv .arc.go path{stroke:var(--terracota);stroke-width:2;stroke-dasharray:none}
+.netv .base{stroke:var(--marfil);stroke-width:1}
+.netv .grp text{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.netv .grp line{stroke:#5a5953;stroke-width:1}
+#predioV{transition:transform .9s cubic-bezier(.6,0,.2,1)}
+#predioV rect{fill:var(--terracota)}
+.reduced #predioV{transition:none}
+@media (max-width:900px){.net-wrap{display:none}.netv{display:block}
+  .red-cap{flex-direction:column-reverse;gap:6px;margin-top:10px}
+  #estadoRed{font-size:16px;color:var(--marfil);letter-spacing:0;min-height:1.6em}}
 
 /* el problema */
 .riesgos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--carbon)}
@@ -154,7 +171,7 @@ header.top .btn .s{display:none}
 .orbita-marco{position:relative;width:100%;aspect-ratio:1664/772;background:var(--carbon);border:0}
 .orbita-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .orbita-cap{margin-top:12px;font-size:15px;color:var(--gris)}
-@media (max-width:1000px){.orbita{display:none}}
+@media (max-width:1000px){.orbita-marco{aspect-ratio:auto;max-width:640px;height:calc(min(100vw - 2*var(--pad),640px)*.65 + 300px)}}
 @media (max-width:1000px){.fases{grid-template-columns:repeat(2,minmax(0,1fr))}.regresos{grid-template-columns:1fr}}
 @media (max-width:520px){.fases{grid-template-columns:1fr}.fase{min-height:0}.ingesta{flex-direction:column;gap:6px}}
 
@@ -316,6 +333,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
         </svg>
       </div>
       <ol class="lista-red" id="listaRed" aria-hidden="true"></ol>
+      <svg class="netv" id="netV" viewBox="0 0 360 560" aria-hidden="true"></svg>
       <div class="red-cap"><span>Predio ilustrativo. Cifras entre corchetes: [000] m².</span><span id="estadoRed" aria-live="off"></span></div>
     </div>
   </div>
@@ -590,6 +608,21 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
     nodos.appendChild(el); g.push(el);
     var li=document.createElement('li'); li.innerHTML='<b>0'+(i+1)+'</b><span>'+n+'</span>'; lista.appendChild(li);
   });
+  var nv=document.getElementById('netV'), gv=[], Y=[], av={}, predioV;
+  (function(){
+    var h='';
+    for(var i=0;i<8;i++)Y.push(i<4?44+i*62:84+i*62);
+    h+='<g class="grp"><text x="128" y="16">Dictamen</text><line x1="0" y1="'+(Y[3]+38)+'" x2="360" y2="'+(Y[3]+38)+'"/><text x="128" y="'+(Y[4]-30)+'">Del dictamen a la obra</text></g>';
+    var ar=[['3>1',0,2,34],['4>3',2,3,18],['7>2',1,6,58]];
+    ar.forEach(function(a){var y1=Y[a[2]],y2=Y[a[1]],x=92,d=a[3];
+      h+='<g class="arc" data-k="'+a[0]+'"><path d="M'+x+','+y1+' C'+(x-d)+','+y1+' '+(x-d)+','+y2+' '+x+','+y2+'"/><path d="M'+(x-9)+','+(y2-6)+' L'+(x-1)+','+y2+' L'+(x-9)+','+(y2+6)+'"/></g>';});
+    h+='<line class="base" x1="100" y1="'+Y[0]+'" x2="100" y2="'+Y[7]+'"/>';
+    for(i=0;i<8;i++)h+='<g class="nn"><rect x="92" y="'+(Y[i]-8)+'" width="16" height="16"/><text class="num" x="128" y="'+(Y[i]+5)+'">0'+(i+1)+'</text><text class="nom" x="160" y="'+(Y[i]+7)+'">'+F[i]+'</text></g>';
+    h+='<g id="predioV" style="transform:translate(94px,'+(Y[0]-6)+'px)"><rect width="12" height="12"/></g>';
+    nv.innerHTML=h;
+    gv=[].slice.call(nv.querySelectorAll('.nn'));predioV=document.getElementById('predioV');
+    [].forEach.call(nv.querySelectorAll('.arc'),function(e){av[e.getAttribute('data-k')]=e});
+  })();
   var li=lista.children, predio=document.getElementById('predio'), est=document.getElementById('estadoRed');
   var arcs={'3>1':document.getElementById('arcA'),'4>3':document.getElementById('arcB'),'7>2':document.getElementById('arcC')};
   var mensajes={'3>1':'El uso cambia: regresa a la norma','4>3':'Los números no cierran: regresa a vocación','7>2':'La venta no avanza: regresa a mercado'};
@@ -599,6 +632,9 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
     g.forEach(function(el,i){var n=i+1;el.classList.toggle('vis',!!visited[n]);el.classList.toggle('on',n===cur)});
     for(var k=0;k<li.length;k++)li[k].classList.toggle('on',k+1===cur);
     predio.style.transform='translate('+(X[cur-1]-6)+'px,244px)';
+    gv.forEach(function(el,i){var n=i+1;el.classList.toggle('vis',!!visited[n]);el.classList.toggle('on',n===cur)});
+    predioV.style.transform='translate(94px,'+(Y[cur-1]-6)+'px)';
+    Object.keys(av).forEach(function(k){av[k].classList.toggle('go',k===key)});
     Object.keys(arcs).forEach(function(k){arcs[k].classList.toggle('go',k===key)});
     est.textContent=key?mensajes[key]:'Fase '+cur+' de 8 · '+F[cur-1];
   }
