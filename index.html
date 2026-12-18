@@ -150,6 +150,11 @@ header.top .btn .s{display:none}
 .regresos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
 .regresos div{padding-top:4px;font-size:17px}
 .regresos b{display:block;font-weight:300;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
+.orbita{margin-top:56px}
+.orbita-marco{position:relative;width:100%;aspect-ratio:1664/772;background:var(--carbon);border:0}
+.orbita-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.orbita-cap{margin-top:12px;font-size:15px;color:var(--gris)}
+@media (max-width:1000px){.orbita{display:none}}
 @media (max-width:1000px){.fases{grid-template-columns:repeat(2,minmax(0,1fr))}.regresos{grid-template-columns:1fr}}
 @media (max-width:520px){.fases{grid-template-columns:1fr}.fase{min-height:0}.ingesta{flex-direction:column;gap:6px}}
 
@@ -363,6 +368,12 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       <div><b>Regreso 1</b>Si la vocación propone un uso distinto, regresa a Normatividad para verificarlo.</div>
       <div><b>Regreso 2</b>Si los números no cierran, Finanzas regresa a Vocación para ajustar el programa.</div>
       <div><b>Regreso 3</b>Si la estrategia comercial no encaja con lo que el mercado compra, Marketing regresa a Mercado.</div>
+    </div>
+
+    <div class="orbita rv">
+      <p class="grupo-t">El recorrido completo</p>
+      <div class="orbita-marco"><iframe src="/orbita.html" title="Animación: un predio recorre las ocho fases del método ORDEA, con sus regresos y el dictamen" loading="lazy"></iframe></div>
+      <p class="orbita-cap">ORDEA al centro dirige y firma. Ninguna fase habla directo con otra: todo pasa por el centro. Si el dictamen sale no viable, el recorrido se detiene ahí.</p>
     </div>
   </div>
 </section>

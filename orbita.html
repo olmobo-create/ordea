@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width"><title>ORDEA · El método en órbita</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"><style>
+html,body{margin:0;background:#1F1F1F;overflow:hidden}#st{width:1664px;height:772px;transform-origin:0 0;background:#1F1F1F;color:#F6F4EC;font-family:Outfit,"Avenir Next",Avenir,"Segoe UI",sans-serif;font-weight:300;overflow:hidden;position:relative}
+svg{position:absolute;left:0;top:0}p{margin:0}
+#p{position:absolute;left:1150px;top:0;width:514px;height:772px;border-left:1px solid rgba(217,214,204,.18);padding-left:44px;padding-right:36px;box-sizing:border-box}
+#k{padding-right:120px;font-size:24px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#D9D6CC;margin-top:24px}
+#k:before{content:"";display:inline-block;width:9px;height:9px;background:#A65E3E;margin-right:14px;vertical-align:3px}
+#n{position:absolute;right:36px;top:28px;font-size:24px;color:#D9D6CC;letter-spacing:.1em}
+#t{font-size:44px;line-height:1.12;margin:22px 0 26px}
+.l{font-size:24px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#D9D6CC;margin-top:16px}
+.b{font-size:28px;line-height:1.3;margin-top:6px}
+#o{font-size:28px;line-height:1.3;margin-top:22px;border-left:3px solid #A65E3E;padding-left:16px}
+#o.v{border-color:#6B7051}
+#g{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}#g span{border:1px solid rgba(217,214,204,.5);padding:6px 12px;font-size:24px}
+#g span.on{border-color:#F6F4EC;background:#6B7051}#g span.no{border-color:#A65E3E;border-style:dashed}
+#bar{position:absolute;left:44px;right:36px;bottom:40px;display:flex;gap:5px}#bar i{flex:1;height:4px;background:#3E3E3B}
+.h{display:none}
+</style></head><body><div id="st"><svg id="s" width="1150" height="772" viewBox="0 0 1150 772"></svg>
+<div id="p"><p id="k"></p><p id="n"></p><p id="t"></p><div id="g" class="h"></div><div id="q" class="h"><p class="l">Pregunta</p><p class="b" id="qq"></p></div><div id="e" class="h"><p class="l">Entrega</p><p class="b" id="ee"></p></div><p id="o" class="h"></p><div id="bar"></div></div></div>
+<script>
+var NS='http://www.w3.org/2000/svg',S=document.getElementById('s'),M='#F6F4EC',P='#D9D6CC',O='#6B7051',T='#A65E3E',BG='#1F1F1F',cx=575,cy=392,D=6000;
+function E(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);(p||S).appendChild(e);return e}
+function $(i){return document.getElementById(i)}
+var ST=[
+['Fase 0 · Ingesta','Entra un predio.','¿Tomamos el encargo y con qué alcance?','Ficha viva con dirección, superficie y precio.','in'],
+['Diagnóstico','Antes de opinar, se revisa.',0,0,'dg','Si la revisión legal no pasa, aquí se detiene.'],
+['El qué · Dictamen','01 Normatividad','¿Qué se puede construir?','Usos, COS, CUS, alturas, restricciones y cuánto se puede construir.',0],
+['El qué · Dictamen','02 Mercado','¿Qué se vende, a qué ritmo y a qué precio?','Comparables, precio por m², ritmo de venta y competencia.',1],
+['El qué · Dictamen','03 Vocación','¿Qué conviene construir aquí?','Uso recomendado y programa arquitectónico.',2],
+['Regreso','El uso cambia: regresa a la norma.',0,0,'r2-0'],
+['El qué · Dictamen','04 Finanzas','¿Cuánto deja?','Corrida financiera que empieza por el terreno, utilidad, TIR y escenarios.',3],
+['Regreso','Los números no cierran: regresa a vocación.',0,0,'r3-2'],
+['Dictamen','Norma, mercado y números en una sola lectura.',0,0,'dc','Si no es viable, se detiene aquí. Eso también es un resultado.'],
+['El cómo · Del dictamen a la obra','05 Narrativa','¿Cómo se cuenta el proyecto?','Concepto, nombre e imagen del proyecto.',4],
+['El cómo · Del dictamen a la obra','06 Capital','¿Cómo se financia?','Estructura de capital, argumento para inversionistas y carpeta para comité, banco o socio.',5],
+['El cómo · Del dictamen a la obra','07 Marketing','¿Cómo se vende?','Estrategia comercial y de preventa.',6,'Si no encaja con lo que el mercado compra, regresa a Mercado.',1],
+['El cómo · Del dictamen a la obra','08 Obra','¿Cómo se construye en tiempo y costo?','Plan de obra: programa y presupuesto contra el modelo.',7],
+['Síntesis','Los especialistas proponen. ORDEA decide. El cliente elige.',0,0,'all'],
+['Cierre','¿Qué conviene construir en tu terreno?',0,0,'end','Envía los datos de tu predio.']];
+var N=['Normatividad','Mercado','Vocación','Finanzas','Narrativa','Capital','Marketing','Obra'],A0=[-2.45,-.65,.85,2.4,-2.2,-.95,.7,2.15],R=[[285,170],[285,170],[285,170],[285,170],[470,282],[470,282],[470,282],[470,282]];
+var DG=['Visor urbano','Patrimonio','Revisión legal','Vías de gestión','Vigilancia normativa'];
+// fondo: ejes y órbitas
+E('line',{x1:cx-520,y1:cy,x2:cx+520,y2:cy,stroke:P,'stroke-opacity':.07});E('line',{x1:cx,y1:cy-330,x2:cx,y2:cy+330,stroke:P,'stroke-opacity':.07});
+var oO=E('ellipse',{cx:cx,cy:cy,rx:470,ry:282,fill:'none',stroke:P,'stroke-width':1.1}),oI=E('ellipse',{cx:cx,cy:cy,rx:285,ry:170,fill:'none',stroke:P,'stroke-width':1.3}),oD=E('ellipse',{cx:cx,cy:cy,rx:125,ry:76,fill:'none',stroke:P,'stroke-width':1.2,'stroke-dasharray':'3 6'});
+var lO=E('text',{x:cx,y:cy-296,'text-anchor':'middle',fill:P,'font-size':18,'letter-spacing':'.18em'});lO.textContent='EL CÓMO · DEL DICTAMEN A LA OBRA';
+var lI=E('text',{x:cx,y:cy-184,'text-anchor':'middle',fill:M,'font-size':18,'font-weight':500,'letter-spacing':'.18em'});lI.textContent='EL QUÉ · DICTAMEN';
+var lD=E('text',{x:cx,y:cy-88,'text-anchor':'middle',fill:P,'font-size':15,'letter-spacing':'.18em'});lD.textContent='DIAGNÓSTICO';
+var gL=E('g',{}),dots=[];for(var i=0;i<5;i++){var a=-1.2+i*1.15;dots.push(E('circle',{cx:cx+125*Math.cos(a),cy:cy+76*Math.sin(a),r:4,fill:P}))}
+// núcleo con logotipo oficial
+E('circle',{cx:cx,cy:cy,r:62,fill:BG,stroke:M,'stroke-width':1.8});E('circle',{cx:cx,cy:cy,r:55,fill:'none',stroke:P,'stroke-opacity':.35});
+var k=88/718,lg=E('g',{transform:'translate('+(cx-44)+' '+(cy-20)+') scale('+k+')'});
+lg.innerHTML='<g fill="none" stroke="'+M+'" stroke-width="9"><circle cx="60" cy="60" r="55.5"/><path d="M160.5 120V4.5h83.25a27.75 27.75 0 0 1 0 55.5H160.5M230 60l42 60"/><path d="M316.5 4.5H372a55.5 55.5 0 0 1 0 111h-55.5Z"/><path d="M468 4.5h90M468 60h77.4M468 115.5h90"/></g><polygon points="594,120 654,0 714,120 703.94,120 654,20.12 604.06,120" fill="'+M+'"/>';
+var sub=E('text',{x:cx,y:cy+22,'text-anchor':'middle',fill:P,'font-size':13,'letter-spacing':'.08em'});sub.textContent='dirige y firma';
+var parcel=E('rect',{width:18,height:18,fill:BG,stroke:M,'stroke-width':1.5,opacity:0});
+var sat=[];for(i=0;i<8;i++){var g=E('g',{});var c=E('circle',{r:15,fill:BG,stroke:M,'stroke-width':1.3},g);var nn=E('text',{'text-anchor':'middle',fill:M,'font-size':13,'font-weight':500},g);nn.textContent='0'+(i+1);var tx=E('text',{'text-anchor':'middle',fill:M,'font-size':20,style:'paint-order:stroke;stroke:#1F1F1F;stroke-width:6px'},g);tx.textContent=N[i];sat.push({g:g,c:c,n:nn,t:tx})}
+function pos(i,t){var a=A0[i],r=R[i];return{x:cx+r[0]*Math.cos(a),y:cy+r[1]*Math.sin(a)}}
+var bar=$('bar');for(i=0;i<15;i++)bar.appendChild(document.createElement('i'));
+var lines=[];function L(a,b,c,w,d,u){var mx=(a.x+b.x)/2,my=(a.y+b.y)/2-40-Math.hypot(b.x-a.x,b.y-a.y)*.1;var p=E('path',{d:'M'+a.x+' '+a.y+'Q'+mx+' '+my+' '+b.x+' '+b.y,fill:'none',stroke:c,'stroke-width':w,pathLength:1,'stroke-dasharray':d?'0.012 0.014':(u+' 1')},gL);if(d)p.setAttribute('stroke-dashoffset',0),p.style.opacity=u;lines.push(p);return p}
+function ez(v){v=Math.max(0,Math.min(1,v));return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2}
+var k0=0,t0=performance.now(),T0=t0,red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function panel(j){var s=ST[j];$('k').textContent=s[0];$('n').textContent=(j<9?'0':'')+(j+1)+' / 15';$('t').textContent=s[1];
+$('q').className=s[2]?'':'h';$('qq').textContent=s[2]||'';$('e').className=s[3]?'':'h';$('ee').textContent=s[3]||'';
+var note=typeof s[5]=='string'?s[5]:'';$('o').className=note?(j==12||j==14?'v':''):'h';$('o').textContent=note;
+var g=$('g');g.innerHTML='';g.className='h';if(s[4]=='dg'){g.className='';DG.forEach(function(d){var x=document.createElement('span');x.textContent=d;g.appendChild(x)})}
+if(s[4]=='dc'){g.className='';['Viable','Requiere ajuste','No viable'].forEach(function(d){var x=document.createElement('span');x.textContent=d;g.appendChild(x)})}
+if(j==14){$('o').className='v';$('o').style.fontSize='40px'}else $('o').style.fontSize='';
+[].forEach.call(bar.children,function(e,i){e.style.background=i<j?O:i==j?T:'#3E3E3B'})}
+function frame(now){var lt=now-t0;if(lt>D){k0=(k0+1)%15;t0=now;lt=0;panel(k0)}var p=red?1:lt/D,tt=red?0:(now-T0)/1000,s=ST[k0],m=s[4];
+lines.forEach(function(l){l.remove()});lines=[];var C={x:cx,y:cy},P1=ez(p/.3),P2=ez((p-.3)/.3),P3=ez((p-.62)/.25);
+var outA=k0>=9&&k0<=13?1:k0==14?.35:.18;sat.forEach(function(o,i){var q=pos(i,tt),act=m===i||(m=='r2-0'&&(i==2||i==0))||(m=='r3-2'&&(i==3||i==2))||(s[6]===i&&P3>0);
+o.c.setAttribute('cx',q.x);o.c.setAttribute('cy',q.y);o.n.setAttribute('x',q.x);o.n.setAttribute('y',q.y+4.5);o.t.setAttribute('x',q.x);o.t.setAttribute('y',q.y+(q.y<cy?-26:40));
+var base=i<4?(k0==14?.35:(k0>=2||k0==8?1:.55)):outA;o.g.setAttribute('opacity',act?1:base);o.c.setAttribute('stroke',act?(s[6]===i&&m!==i?T:M):M);o.c.setAttribute('stroke-width',act?2.2:1.3);o.t.setAttribute('font-weight',act?500:300)});
+oO.setAttribute('stroke-opacity',outA*.9);lO.setAttribute('fill-opacity',Math.max(outA,.3));
+oI.setAttribute('stroke-width',m=='dc'?1.3+2.6*P1:k0>8?2:1.3);oI.setAttribute('stroke',m=='dc'&&P1>.4?M:P);oI.setAttribute('stroke-opacity',k0==14?.35:1);
+dots.forEach(function(d,i){var on=m=='dg'&&p>i*.16&&p<i*.16+.3;d.setAttribute('r',on?7:4);d.setAttribute('fill',on?(i==2?T:M):P)});oD.setAttribute('stroke-opacity',m=='dg'?1:.6);
+parcel.setAttribute('opacity',0);
+if(m=='in'){var a={x:cx,y:760};var q2={x:a.x,y:a.y+(cy+62-a.y)*P1};parcel.setAttribute('x',q2.x-9);parcel.setAttribute('y',q2.y-9);parcel.setAttribute('opacity',P1<1?1:0);L(a,{x:cx,y:cy+62},P,1.2,0,P1)}
+if(typeof m=='number'){var q=pos(m,tt);L(C,q,M,2,0,P1);if(P2>0)L(q,C,O,2.6,0,P2);if(typeof s[6]=='number'&&P3>0){L(q,C,T,2,1,P3);L(C,pos(s[6],tt),T,2,1,P3)}}
+if(m=='r2-0'||m=='r3-2'){var f=+m[1],t=+m[3];L(pos(f,tt),C,T,2.4,1,P1);if(P2>0)L(C,pos(t,tt),T,2.4,1,P2)}
+if(m=='dc'){for(var i=0;i<4;i++)L(pos(i,tt),C,O,1.6,0,P1);var b=p>.24&&p<.68;$('g').children.length&&($('g').children[0].className=p>=.68?'on':'',$('g').children[2].className=b?'no':'')}
+if(m=='all')for(i=0;i<8;i++){L(C,pos(i,tt),P,1,0,1).setAttribute('stroke-opacity',.35)}
+S.appendChild(parcel);requestAnimationFrame(frame)}
+function fit(){var s=Math.min(innerWidth/1664,innerHeight/772);$('st').style.transform='scale('+s+')'}fit();addEventListener('resize',fit);
+var vis=false,run=false;function go(){if(vis&&!document.hidden&&!run){run=true;t0=performance.now()-(t0p||0);T0=performance.now();requestAnimationFrame(frame)}}var t0p=0;
+var _f=frame;frame=function(now){if(!vis||document.hidden){run=false;t0p=now-t0;return}_f(now)};
+panel(k0);_f(performance.now());
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting&&e[0].intersectionRatio>.35;go()},{threshold:[0,.35,.6]}).observe(document.body)}else{vis=true;go()}
+document.addEventListener('visibilitychange',go);
+</script></body></html>
