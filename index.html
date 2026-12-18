@@ -277,6 +277,12 @@ form{display:grid;gap:0;border-top:1px solid var(--carbon)}
 .enviar{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:30px}
 .aviso{font-size:14px;color:var(--gris);max-width:30em}
 #ok{margin-top:18px;font-size:16px;display:none;border:1px solid var(--carbon);padding:14px 18px}
+.consent{display:grid;gap:12px;margin-top:24px}
+.consent label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--gris);cursor:pointer}
+.consent input{margin-top:4px;width:16px;height:16px;accent-color:var(--carbon);flex:none}
+.consent a,.aviso a{color:inherit;text-decoration:underline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+#captcha{margin-top:18px}
 
 /* pie */
 footer{background:var(--carbon);color:var(--marfil);padding:44px 0}
@@ -549,30 +555,48 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
 <section id="contacto">
   <div class="wrap contacto">
     <div>
-      <p class="eyebrow">Contacto</p>
-      <h2 class="rv" style="max-width:12ch">¿Qué conviene construir en tu terreno?</h2>
-      <p class="lead rv" style="margin-top:24px">Empecemos con tres datos: dirección, superficie y precio. Con eso te decimos por dónde empezar y si conviene seguir.</p>
+      <p class="eyebrow">Ficha preliminar sin costo</p>
+      <h2 class="rv" style="max-width:13ch">Antes de invertir, escucha lo que tu terreno ya dice.</h2>
+      <p class="lead rv" style="margin-top:24px">Déjanos la dirección, lo que crees que vale y cómo contactarte. En menos de 48 horas te enviamos una ficha preliminar con el contexto del predio, la normativa que probablemente le aplica, tu valor frente a la oferta de la zona y las preguntas que hay que contestar antes de decidir qué construir.</p>
+      <p class="aviso rv" style="margin-top:18px">La ficha es preliminar, informativa y no vinculante. No sustituye el dictamen de usos y destinos ni el Dictamen ORDEA. Cada dato lleva su fuente y su nivel de certeza.</p>
       <p class="datos rv"><a data-oc="tel" href="#contacto">Ver teléfono</a><br><a data-oc="mail" href="#contacto">Ver correo</a><br><span class="muted">Zona Metropolitana de Guadalajara, Jalisco</span></p>
     </div>
     <div class="rv">
       <form id="form" novalidate>
-        <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required placeholder="Tu nombre"></div>
-        <div class="f"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" required placeholder="33 0000 0000"></div>
-        <div class="f"><label for="ubic">Ubicación del predio</label><input id="ubic" name="ubic" required placeholder="Calle, colonia y municipio"></div>
-        <div class="f"><label for="sup">Superficie aprox.</label><input id="sup" name="sup" inputmode="decimal" placeholder="m²"></div>
-        <div class="f"><label for="precio">Precio de referencia</label><input id="precio" name="precio" placeholder="Si lo tienes (opcional)"></div>
-        <div class="f"><label for="quien">Soy</label>
-          <select id="quien" name="quien">
+        <div class="f"><label for="ubic">Dirección del terreno</label><input id="ubic" name="ubic" required maxlength="240" placeholder="Calle, número y colonia, o cruce de calles"></div>
+        <div class="f"><label for="muni">Municipio</label>
+          <select id="muni" name="muni" required>
             <option value="">Elige una opción</option>
-            <option>Propietario del terreno</option>
-            <option>Desarrollador o constructor</option>
-            <option>Inversionista</option>
-            <option>Institución o empresa</option>
+            <option>Guadalajara</option><option>Zapopan</option><option>San Pedro Tlaquepaque</option>
+            <option>Tonalá</option><option>Tlajomulco de Zúñiga</option><option>El Salto</option>
+            <option>Otro municipio de Jalisco</option><option>Fuera de Jalisco</option>
           </select>
         </div>
+        <div class="f"><label for="precio">¿Cuánto vale?</label><input id="precio" name="precio" required inputmode="numeric" placeholder="Valor estimado en pesos"></div>
+        <div class="f"><label for="sup">Superficie aprox.</label><input id="sup" name="sup" inputmode="decimal" placeholder="m² (opcional)"></div>
+        <div class="f"><label for="quien">Soy</label>
+          <select id="quien" name="quien">
+            <option value="">Elige una opción (opcional)</option>
+            <option value="propietario">Propietario del terreno</option>
+            <option value="desarrollador">Desarrollador o constructor</option>
+            <option value="inversionista">Inversionista</option>
+            <option value="comprador">Voy a comprar este terreno</option>
+            <option value="asesor">Asesor o corredor</option>
+            <option value="explorando">Sólo estoy explorando</option>
+          </select>
+        </div>
+        <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></div>
+        <div class="f"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required maxlength="160" placeholder="Donde recibirás la ficha"></div>
+        <div class="f"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" required placeholder="10 dígitos"></div>
+        <input class="hp" type="text" id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="consent">
+          <label><input type="checkbox" id="c_datos" required> <span>Leí el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y autorizo el uso de los datos de mi terreno, incluidos su valor y situación patrimonial, para elaborar la ficha y dar seguimiento a mi solicitud.</span></label>
+          <label><input type="checkbox" id="c_boletin"> <span>Quiero recibir el boletín normativo y novedades de ORDEA (opcional).</span></label>
+        </div>
+        <div id="captcha"></div>
         <div class="enviar">
-          <button class="btn btn-solid" type="submit">Enviar los datos de mi terreno <i class="sq" aria-hidden="true"></i></button>
-          <p class="aviso">Se abre tu correo con los datos listos para enviar a <span data-oc="txt">nuestro correo de contacto</span>. No pedimos documentos en este primer paso.</p>
+          <button class="btn btn-solid" type="submit" id="enviar">Quiero mi ficha preliminar <i class="sq" aria-hidden="true"></i></button>
+          <p class="aviso">ORDEA usará estos datos para elaborar tu ficha y darte seguimiento. Detalles y tus derechos en el <a href="/privacidad/">aviso de privacidad</a>.</p>
         </div>
         <p id="ok" role="status"></p>
       </form>
@@ -702,22 +726,64 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   }
   step();
 
-  /* formulario: abre el correo con los datos */
-  var form=document.getElementById('form'), ok=document.getElementById('ok');
+  /* formulario: ficha preliminar.
+     FICHA_API vacío = modo puente: la solicitud llega por correo a contacto@ordea.mx.
+     Con la URL del servicio (p. ej. https://ficha.ordea.mx/api/ficha) y TURNSTILE_KEY, se envía solo y la ficha se genera sola. */
+  var FICHA_API='', TURNSTILE_KEY='';
+  var form=document.getElementById('form'), ok=document.getElementById('ok'), btn=document.getElementById('enviar');
+  var num=function(x){return (x||'').replace(/[^\d.]/g,'')};
+  ['precio','sup'].forEach(function(id){var el=document.getElementById(id);el.addEventListener('input',function(){var n=num(el.value).split('.')[0];el.value=n?Number(n).toLocaleString('es-MX'):''})});
+  if(FICHA_API&&TURNSTILE_KEY){
+    window.ordeaCaptcha=function(){window.turnstile.render('#captcha',{sitekey:TURNSTILE_KEY,theme:'light'})};
+    var ts=document.createElement('script');ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ordeaCaptcha';ts.async=true;document.head.appendChild(ts);
+  }
+  function aviso(t){ok.style.display='block';ok.textContent=t}
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var v=function(id){return (document.getElementById(id).value||'').trim()};
-    if(!v('nombre')||!v('tel')||!v('ubic')){
-      ok.style.display='block'; ok.textContent='Faltan nombre, teléfono y ubicación del predio para poder empezar.'; return;
+    var tel=v('tel').replace(/\D/g,'').replace(/^52/,''), valor=Number(num(v('precio')).split('.')[0]);
+    if(v('empresa_web'))return;
+    if(v('ubic').length<8)return aviso('Escribe la dirección del terreno o el cruce de calles.');
+    if(!v('muni'))return aviso('Elige el municipio.');
+    if(!valor||valor<100000)return aviso('Escribe el valor estimado del terreno en pesos.');
+    if(!v('nombre'))return aviso('Escribe tu nombre.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('correo')))return aviso('Revisa tu correo: ahí llega la ficha.');
+    if(tel.length!==10)return aviso('El teléfono debe tener 10 dígitos.');
+    if(!document.getElementById('c_datos').checked)return aviso('Para elaborar la ficha necesitamos tu autorización en la primera casilla.');
+    var origen=(window.sessionStorage&&sessionStorage.getItem('ordea_origen'))||'';
+    if(FICHA_API){
+      btn.disabled=true;
+      fetch(FICHA_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+        direccion:v('ubic'),municipio:v('muni'),valor:valor,superficie:Number(num(v('sup')))||null,rol:v('quien')||null,
+        nombre:v('nombre'),correo:v('correo').toLowerCase(),telefono:tel,c_aviso:true,c_patrimonial:true,
+        c_boletin:document.getElementById('c_boletin').checked,empresa_web:'',
+        turnstile:(window.turnstile&&window.turnstile.getResponse())||'',origen:location.href,utm:origen})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j})})
+      .then(function(){form.querySelectorAll('.f,.consent,.enviar,#captcha').forEach(function(x){x.style.display='none'});
+        aviso('Recibido. Tu ficha preliminar llega a '+v('correo')+' en menos de 48 horas. Si no la ves, revisa spam o escribe a '+MAIL+'.')})
+      .catch(function(x){btn.disabled=false;aviso((x&&x.message)||'No pudimos registrar tu terreno. Intenta de nuevo o escribe a '+MAIL+'.')});
+      return;
     }
-    var cuerpo=['Hola, quiero que revisen un terreno.','',
-      'Nombre: '+v('nombre'),'Teléfono: '+v('tel'),'Ubicación del predio: '+v('ubic'),
-      'Superficie aproximada: '+(v('sup')||'[por definir]'),
-      'Precio de referencia: '+(v('precio')||'[por definir]'),
-      'Soy: '+(document.getElementById('quien').value||'[sin indicar]'),'','Origen de la visita: '+((window.sessionStorage&&sessionStorage.getItem('ordea_origen'))||'[sin dato]')].join('\n');
-    var url='mailto:'+MAIL+'?subject='+encodeURIComponent('Terreno: '+v('ubic'))+'&body='+encodeURIComponent(cuerpo);
-    ok.style.display='block'; ok.textContent='Abrimos tu correo con los datos listos. Si no se abrió, escribe a '+MAIL+'.';
-    window.location.href=url;
+    /* Modo puente: la solicitud llega por correo a contacto@ordea.mx (FormSubmit). Si falla, abre el correo del visitante. */
+    var datos={
+      _subject:'Ficha preliminar: '+v('ubic')+' ('+v('muni')+')',_template:'table',_captcha:'false',_replyto:v('correo'),_honey:'',
+      'Dirección del terreno':v('ubic'),'Municipio':v('muni'),'Valor estimado (MXN)':'$'+valor.toLocaleString('es-MX'),
+      'Superficie aprox. (m²)':v('sup')||'sin dato','Perfil':v('quien')||'sin indicar',
+      'Nombre':v('nombre'),'Correo':v('correo'),'Teléfono':tel,
+      'Consentimiento datos patrimoniales':'Sí, '+new Date().toLocaleString('es-MX',{timeZone:'America/Mexico_City'}),
+      'Boletín':document.getElementById('c_boletin').checked?'Sí':'No','Origen de la visita':origen||'sin dato'};
+    btn.disabled=true;
+    fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(datos)})
+    .then(function(r){return r.json()}).then(function(j){
+      if(String(j.success)!=='true')throw new Error();
+      form.querySelectorAll('.f,.consent,.enviar,#captcha').forEach(function(x){x.style.display='none'});
+      aviso('Recibido. Tu ficha preliminar llega a '+v('correo')+' en menos de 48 horas. Si no la ves, revisa spam o escribe a '+MAIL+'.');
+    }).catch(function(){
+      btn.disabled=false;
+      var cuerpo=Object.keys(datos).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+datos[k]}).join('\n');
+      aviso('No pudimos enviarlo desde la página; abrimos tu correo con los datos listos. Si no se abrió, escribe a '+MAIL+'.');
+      window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(datos._subject)+'&body='+encodeURIComponent(cuerpo);
+    });
   });
 })();
 </script>

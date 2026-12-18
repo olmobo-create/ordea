@@ -65,7 +65,8 @@
     f.addEventListener('submit', function(){
       var v = function(id){ var el = document.getElementById(id); return el ? (el.value || '').trim() : ''; };
       var datos = {perfil: v('quien') || 'sin indicar', superficie: v('sup') ? 'con dato' : 'sin dato'};
-      if(v('nombre') && v('tel') && v('ubic')) ev('generate_lead', datos);
+      var c = document.getElementById('c_datos');
+      if(v('nombre') && v('tel') && v('ubic') && v('correo') && v('precio') && (!c || c.checked)) ev('generate_lead', datos);
       else ev('form_incompleto', datos);
     }, true);
   });
