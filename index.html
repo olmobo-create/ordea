@@ -89,7 +89,19 @@ header.top .btn .s{display:none}
 
 /* hero */
 .hero{padding:calc(68px + clamp(48px,8vw,110px)) 0 clamp(48px,6vw,90px)}
-.hero h1{max-width:13ch}
+.hero h1{max-width:none;font-size:clamp(40px,5.6vw,80px)}
+@media (max-width:860px){.hero h1 br{display:none}.hero h1{max-width:13ch}}
+.perfil{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:44px}
+.perfil-t{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:300;color:var(--piedra)}
+.perfil ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.perfil a{display:inline-block;text-decoration:none;font-size:15px;line-height:1.2;padding:11px 16px;border:1px solid #4a4a46;border-radius:10px;color:var(--marfil);transition:border-color .2s,background .2s,color .2s}
+.perfil a:hover{border-color:var(--marfil);background:var(--marfil);color:var(--carbon)}
+.prueba{list-style:none;margin:28px 0 0;padding:18px 0 0;border-top:1px solid #3a3a37;display:flex;flex-wrap:wrap;gap:10px 36px;font-size:14px;color:var(--piedra);letter-spacing:.02em}
+.prueba li{display:flex;align-items:center;gap:10px}
+.prueba li::before{content:"";width:6px;height:6px;background:var(--terracota);flex:none}
+.aud>div{scroll-margin-top:96px}
+.aud>div:target{outline:1px solid var(--terracota);outline-offset:10px}
+@media (max-width:560px){.perfil a{font-size:14px;padding:10px 13px}.prueba{flex-direction:column;gap:8px}}
 .hero .fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 48px;align-items:end;margin-top:32px}
 .hero .lead{color:var(--piedra)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:16px}
@@ -304,15 +316,29 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
 <!-- 1. LA DUDA -->
 <section class="hero dark" style="padding-top:0">
   <div class="wrap" style="padding-top:calc(68px + clamp(40px,6vw,76px))">
-    <p class="eyebrow">Consultoría de suelo y vocación inmobiliaria · Guadalajara</p>
-    <h1>Antes de invertir, decide.</h1>
+    <p class="eyebrow">Dictamen de vocación de terrenos · Zona Metropolitana de Guadalajara</p>
+    <h1>¿Qué conviene construir<br> en tu terreno?</h1>
     <div class="fila">
-      <p class="lead">Qué conviene construir en tu terreno, cuánto genera y si vale la pena. Eso es lo que te entregamos.</p>
+      <p class="lead">Te lo decimos con norma, mercado y números antes de que inviertas: qué construir, cuánto deja o por qué no hacerlo.</p>
       <div class="cta">
-        <a class="btn btn-solid" href="#contacto">Enviar los datos de mi terreno <i class="sq" aria-hidden="true"></i></a>
-        <a class="btn btn-line" href="#metodo">Ver el método</a>
+        <a class="btn btn-solid" href="#contacto" data-evento="cta_hero">Enviar los datos de mi terreno <i class="sq" aria-hidden="true"></i></a>
+        <a class="btn btn-line" href="#servicios" data-evento="cta_hero_servicios">Ver servicios y plazos</a>
       </div>
     </div>
+    <div class="perfil">
+      <p class="perfil-t">Es para ti si eres</p>
+      <ul>
+        <li><a href="#pq-propietario" data-perfil="propietario">Propietario con un terreno sin plan</a></li>
+        <li><a href="#pq-desarrollador" data-perfil="desarrollador">Desarrollador evaluando un predio</a></li>
+        <li><a href="#pq-inversionista" data-perfil="inversionista">Inversionista antes de comprar</a></li>
+        <li><a href="#pq-constructor" data-perfil="constructor">Constructor con un encargo</a></li>
+      </ul>
+    </div>
+    <ul class="prueba">
+      <li>Norma validada en la fuente oficial de cada municipio</li>
+      <li>Cada cifra con su fuente y fecha</li>
+      <li>Dictamen en 2 a 3 semanas</li>
+    </ul>
 
     <div class="red" aria-label="El método en ocho fases, con tres regresos">
       <div class="net-wrap">
@@ -332,7 +358,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       </div>
       <ol class="lista-red" id="listaRed" aria-hidden="true"></ol>
       <svg class="netv" id="netV" viewBox="34 0 316 560" aria-hidden="true"></svg>
-      <div class="red-cap"><span>Predio ilustrativo. Cifras entre corchetes: [000] m².</span><span id="estadoRed" aria-live="off"></span></div>
+      <div class="red-cap"><span id="estadoRed" aria-live="off"></span></div>
     </div>
   </div>
 </section>
@@ -461,10 +487,10 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       <p class="lead rv">¿Qué hago con este terreno? Llega el propietario, el desarrollador, el inversionista y quien tiene un encargo.</p>
     </div>
     <div class="aud rv">
-      <div><h3>Propietario privado</h3><p class="trae">Trae un terreno heredado o comprado, sin plan.</p><p class="oir">Qué vale su terreno según lo que se puede hacer en él.</p><p class="entra">Entra por <b>Dictamen</b>; si quiere vender o asociarse, por <b>Dictamen y narrativa</b></p></div>
-      <div><h3>Inversionista</h3><p class="trae">Trae capital y varias opciones sobre la mesa.</p><p class="oir">Números verificables antes de comprometer.</p><p class="entra">Entra por <b>Prueba de proyecto</b></p></div>
-      <div><h3>Desarrollador</h3><p class="trae">Trae un predio en evaluación o un proyecto atorado.</p><p class="oir">Si lo que piensa construir se vende, o qué sí.</p><p class="entra">Entra por <b>Dictamen</b></p></div>
-      <div><h3>Constructor o institución</h3><p class="trae">Trae un encargo que necesita dirección.</p><p class="oir">Quién lleva el proyecto de la norma a la obra.</p><p class="entra">Entra por <b>Del terreno a la obra</b></p></div>
+      <div id="pq-propietario"><h3>Propietario privado</h3><p class="trae">Trae un terreno heredado o comprado, sin plan.</p><p class="oir">Qué vale su terreno según lo que se puede hacer en él.</p><p class="entra">Entra por <b>Dictamen</b>; si quiere vender o asociarse, por <b>Dictamen y narrativa</b></p></div>
+      <div id="pq-inversionista"><h3>Inversionista</h3><p class="trae">Trae capital y varias opciones sobre la mesa.</p><p class="oir">Números verificables antes de comprometer.</p><p class="entra">Entra por <b>Prueba de proyecto</b></p></div>
+      <div id="pq-desarrollador"><h3>Desarrollador</h3><p class="trae">Trae un predio en evaluación o un proyecto atorado.</p><p class="oir">Si lo que piensa construir se vende, o qué sí.</p><p class="entra">Entra por <b>Dictamen</b></p></div>
+      <div id="pq-constructor"><h3>Constructor o institución</h3><p class="trae">Trae un encargo que necesita dirección.</p><p class="oir">Quién lleva el proyecto de la norma a la obra.</p><p class="entra">Entra por <b>Del terreno a la obra</b></p></div>
     </div>
   </div>
 </section>
