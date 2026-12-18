@@ -28,6 +28,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "ORDEA", "url": "https://ordea.mx/", "description": "Consultoría de suelo y vocación inmobiliaria. Dictamen de vocación de terrenos: normatividad, mercado, vocación y finanzas.", "slogan": "Definir antes de construir.", "logo": "https://ordea.mx/og.png", "image": "https://ordea.mx/og.png", "areaServed": [{"@type": "AdministrativeArea", "name": "Zona Metropolitana de Guadalajara, Jalisco"}, {"@type": "Country", "name": "México"}], "address": {"@type": "PostalAddress", "addressLocality": "Guadalajara", "addressRegion": "Jalisco", "addressCountry": "MX"}, "knowsAbout": ["Vocación de terrenos", "Factibilidad inmobiliaria", "Normatividad urbana", "Estudio de mercado inmobiliario", "Modelo financiero de desarrollos"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dictamen"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Dictamen y narrativa"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Del terreno a la obra"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Prueba de proyecto"}}]}</script>
 <script>document.documentElement.className='js'</script>
+<script src="/medicion.js"></script>
 <style>
 :root{
   --carbon:#1F1F1F; --marfil:#F6F4EC; --piedra:#D9D6CC; --olivo:#6B7051; --terracota:#A65E3E;
@@ -713,7 +714,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       'Nombre: '+v('nombre'),'Teléfono: '+v('tel'),'Ubicación del predio: '+v('ubic'),
       'Superficie aproximada: '+(v('sup')||'[por definir]'),
       'Precio de referencia: '+(v('precio')||'[por definir]'),
-      'Soy: '+(document.getElementById('quien').value||'[sin indicar]')].join('\n');
+      'Soy: '+(document.getElementById('quien').value||'[sin indicar]'),'','Origen de la visita: '+((window.sessionStorage&&sessionStorage.getItem('ordea_origen'))||'[sin dato]')].join('\n');
     var url='mailto:'+MAIL+'?subject='+encodeURIComponent('Terreno: '+v('ubic'))+'&body='+encodeURIComponent(cuerpo);
     ok.style.display='block'; ok.textContent='Abrimos tu correo con los datos listos. Si no se abrió, escribe a '+MAIL+'.';
     window.location.href=url;
