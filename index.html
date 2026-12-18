@@ -113,7 +113,7 @@ header.top .btn .s{display:none}
 .net .base{stroke:var(--marfil);stroke-width:1}
 .net .grp line{stroke:#5a5953;stroke-width:1}
 .net .grp text{font-size:13px;letter-spacing:.18em;text-transform:uppercase}
-#predio{transition:transform .9s cubic-bezier(.6,0,.2,1)}
+
 #predio rect{fill:var(--terracota)}
 .reduced #predio{transition:none}
 .lista-red{display:none;list-style:none;margin:0;padding:0}
@@ -121,19 +121,22 @@ header.top .btn .s{display:none}
 .lista-red li b{font-weight:300;font-size:13px;letter-spacing:.1em;width:26px}
 .lista-red li.on{color:var(--marfil)}
 .lista-red li.on::after{content:"";width:8px;height:8px;background:var(--terracota);margin-left:auto;align-self:center}
-.netv{display:none;width:100%;max-width:420px;height:auto;overflow:visible}
+.netv{display:none;width:100%;max-width:520px;height:auto;overflow:visible}
 .netv text{font-family:Outfit,Arial,sans-serif;fill:var(--piedra)}
 .netv .nn rect{fill:var(--carbon);stroke:var(--marfil);stroke-width:1.5;transition:fill .4s}
 .netv .nn.vis rect{fill:var(--marfil)}
-.netv .nn text.num{font-size:13px;letter-spacing:.1em}
-.netv .nn text.nom{font-size:19px;fill:var(--marfil)}
+.netv .nn text.num{font-size:14px;letter-spacing:.1em}
+.netv .nn text.nom{font-size:22px;fill:var(--marfil)}
 .netv .nn.on text.nom{font-weight:500}
 .netv .arc path{fill:none;stroke:#7b7a73;stroke-width:1.2;stroke-dasharray:4 5}
 .netv .arc.go path{stroke:var(--terracota);stroke-width:2;stroke-dasharray:none}
 .netv .base{stroke:var(--marfil);stroke-width:1}
-.netv .grp text{font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-.netv .grp line{stroke:#5a5953;stroke-width:1}
-#predioV{transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.netv .grp text{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.netv .grp line{stroke:#5a5953;stroke-width:1;transition:stroke .4s}
+.net .grp line{transition:stroke .4s}
+.red.gate .grp line.g1{stroke:var(--terracota);stroke-width:2}
+.red.gate .grp text.g1{fill:var(--marfil)}
+
 #predioV rect{fill:var(--terracota)}
 .reduced #predioV{transition:none}
 @media (max-width:900px){.net-wrap{display:none}.netv{display:block}
@@ -167,11 +170,6 @@ header.top .btn .s{display:none}
 .regresos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
 .regresos div{padding-top:4px;font-size:17px}
 .regresos b{display:block;font-weight:300;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--gris);margin-bottom:8px}
-.orbita{margin-top:56px}
-.orbita-marco{position:relative;width:100%;aspect-ratio:1664/772;background:var(--carbon);border:0}
-.orbita-marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.orbita-cap{margin-top:12px;font-size:15px;color:var(--gris)}
-@media (max-width:1000px){.orbita-marco{aspect-ratio:auto;max-width:640px;height:calc(min(100vw - 2*var(--pad),640px)*.65 + 300px)}}
 @media (max-width:1000px){.fases{grid-template-columns:repeat(2,minmax(0,1fr))}.regresos{grid-template-columns:1fr}}
 @media (max-width:520px){.fases{grid-template-columns:1fr}.fase{min-height:0}.ingesta{flex-direction:column;gap:6px}}
 
@@ -326,14 +324,14 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
           <line class="base" x1="90" y1="250" x2="1105" y2="250"/>
           <g id="nodos"></g>
           <g class="grp">
-            <line x1="70" y1="352" x2="545" y2="352"/><text x="70" y="380">Dictamen</text>
+            <line class="g1" x1="70" y1="352" x2="545" y2="352"/><text class="g1" x="70" y="380">Dictamen</text>
             <line x1="650" y1="352" x2="1125" y2="352"/><text x="650" y="380">Del dictamen a la obra</text>
           </g>
           <g id="predio" style="transform:translate(84px,244px)"><rect width="12" height="12"/></g>
         </svg>
       </div>
       <ol class="lista-red" id="listaRed" aria-hidden="true"></ol>
-      <svg class="netv" id="netV" viewBox="0 0 360 560" aria-hidden="true"></svg>
+      <svg class="netv" id="netV" viewBox="34 0 316 560" aria-hidden="true"></svg>
       <div class="red-cap"><span>Predio ilustrativo. Cifras entre corchetes: [000] m².</span><span id="estadoRed" aria-live="off"></span></div>
     </div>
   </div>
@@ -386,12 +384,6 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       <div><b>Regreso 1</b>Si la vocación propone un uso distinto, regresa a Normatividad para verificarlo.</div>
       <div><b>Regreso 2</b>Si los números no cierran, Finanzas regresa a Vocación para ajustar el programa.</div>
       <div><b>Regreso 3</b>Si la estrategia comercial no encaja con lo que el mercado compra, Marketing regresa a Mercado.</div>
-    </div>
-
-    <div class="orbita rv">
-      <p class="grupo-t">El recorrido completo</p>
-      <div class="orbita-marco"><iframe src="/orbita.html" title="Animación: un predio recorre las ocho fases del método ORDEA, con sus regresos y el dictamen" loading="lazy"></iframe></div>
-      <p class="orbita-cap">ORDEA al centro dirige y firma. Ninguna fase habla directo con otra: todo pasa por el centro. Si el dictamen sale no viable, el recorrido se detiene ahí.</p>
     </div>
   </div>
 </section>
@@ -612,7 +604,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   (function(){
     var h='';
     for(var i=0;i<8;i++)Y.push(i<4?44+i*62:84+i*62);
-    h+='<g class="grp"><text x="128" y="16">Dictamen</text><line x1="0" y1="'+(Y[3]+38)+'" x2="360" y2="'+(Y[3]+38)+'"/><text x="128" y="'+(Y[4]-30)+'">Del dictamen a la obra</text></g>';
+    h+='<g class="grp"><text x="128" y="16">Dictamen</text><line class="g1" x1="34" y1="'+(Y[3]+38)+'" x2="350" y2="'+(Y[3]+38)+'"/><text x="128" y="'+(Y[4]-30)+'">Del dictamen a la obra</text></g>';
     var ar=[['3>1',0,2,34],['4>3',2,3,18],['7>2',1,6,58]];
     ar.forEach(function(a){var y1=Y[a[2]],y2=Y[a[1]],x=92,d=a[3];
       h+='<g class="arc" data-k="'+a[0]+'"><path d="M'+x+','+y1+' C'+(x-d)+','+y1+' '+(x-d)+','+y2+' '+x+','+y2+'"/><path d="M'+(x-9)+','+(y2-6)+' L'+(x-1)+','+y2+' L'+(x-9)+','+(y2+6)+'"/></g>';});
@@ -626,29 +618,61 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   var li=lista.children, predio=document.getElementById('predio'), est=document.getElementById('estadoRed');
   var arcs={'3>1':document.getElementById('arcA'),'4>3':document.getElementById('arcB'),'7>2':document.getElementById('arcC')};
   var mensajes={'3>1':'El uso cambia: regresa a la norma','4>3':'Los números no cierran: regresa a vocación','7>2':'La venta no avanza: regresa a mercado'};
-  var seq=[1,2,3,1,2,3,4,3,4,5,6,7,2,3,4,5,6,7,8];
-  var visited={};
-  function paint(cur,key){
+  var redEl=document.querySelector('.red');
+  var ST=[
+    {n:1},{n:2},{n:3},
+    {n:1,k:'3>1'},
+    {n:3,m:'Norma verificada: vuelve a vocación'},
+    {n:4},
+    {n:3,k:'4>3'},
+    {n:4,m:'Programa ajustado: vuelve a finanzas'},
+    {n:4,gate:1,m:'Dictamen: viable, requiere ajuste o no viable'},
+    {n:5},{n:6},{n:7},
+    {n:2,k:'7>2'},
+    {n:7,m:'Mercado confirmado: vuelve a marketing'},
+    {n:8},
+    {n:8,fin:1,m:'Las ocho fases, con tres regresos'}
+  ];
+  var visited={}, posH={x:X[0]-6,y:244}, posV={x:94,y:Y[0]-6};
+  function setP(h,v){posH=h;posV=v;predio.style.transform='translate('+h.x+'px,'+h.y+'px)';predioV.style.transform='translate('+v.x+'px,'+v.y+'px)'}
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+  function along(path,t,from,to){
+    var L=path.getTotalLength(),p=path.getPointAtLength(L*t),p0=path.getPointAtLength(0),p1=path.getPointAtLength(L);
+    return {x:p.x-6+(1-t)*(from.x-(p0.x-6))+t*(to.x-(p1.x-6)),y:p.y-6+(1-t)*(from.y-(p0.y-6))+t*(to.y-(p1.y-6))};
+  }
+  function lerp(a,b,t){return {x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t}}
+  function move(n,key,dur){
+    var h0=posH,v0=posV,h1={x:X[n-1]-6,y:244},v1={x:94,y:Y[n-1]-6},t0=null;
+    var ph=key&&arcs[key]?arcs[key].querySelector('path'):null,pv=key&&av[key]?av[key].querySelector('path'):null;
+    if(h0.x===h1.x&&v0.y===v1.y)return;
+    function f(now){if(t0===null)t0=now;var t=Math.min(1,(now-t0)/dur),e=ease(t);
+      setP(ph?along(ph,e,h0,h1):lerp(h0,h1,e),pv?along(pv,e,v0,v1):lerp(v0,v1,e));
+      if(t<1)requestAnimationFrame(f)}
+    requestAnimationFrame(f);
+  }
+  function paint(cur,key,txt){
     g.forEach(function(el,i){var n=i+1;el.classList.toggle('vis',!!visited[n]);el.classList.toggle('on',n===cur)});
-    for(var k=0;k<li.length;k++)li[k].classList.toggle('on',k+1===cur);
-    predio.style.transform='translate('+(X[cur-1]-6)+'px,244px)';
     gv.forEach(function(el,i){var n=i+1;el.classList.toggle('vis',!!visited[n]);el.classList.toggle('on',n===cur)});
-    predioV.style.transform='translate(94px,'+(Y[cur-1]-6)+'px)';
+    for(var k=0;k<li.length;k++)li[k].classList.toggle('on',k+1===cur);
     Object.keys(av).forEach(function(k){av[k].classList.toggle('go',k===key)});
     Object.keys(arcs).forEach(function(k){arcs[k].classList.toggle('go',k===key)});
-    est.textContent=key?mensajes[key]:'Fase '+cur+' de 8 · '+F[cur-1];
+    est.textContent=txt;
   }
   var idx=0;
   function step(){
-    var cur=seq[idx], prev=idx>0?seq[idx-1]:0, key=prev>cur?(prev+'>'+cur):null;
+    var s=ST[idx];
     if(idx===0)visited={};
-    visited[cur]=true;
-    if(key&&!arcs[key])key=null;
-    paint(cur,key);
-    idx=(idx+1)%seq.length;
+    visited[s.n]=true;
+    var txt=s.m||(s.k?mensajes[s.k]:'Fase '+s.n+' de 8 · '+F[s.n-1]);
+    redEl.classList.toggle('gate',!!s.gate);
+    if(idx===0)setP({x:X[0]-6,y:244},{x:94,y:Y[0]-6});else move(s.n,s.k,s.k?1700:1000);
+    paint(s.n,s.k||null,txt);
+    var wait=s.k?3600:(s.gate||s.fin)?3400:s.m?2400:2100;
+    idx=(idx+1)%ST.length;
+    setTimeout(step,wait);
   }
-  if(reduce){ for(var i=1;i<=8;i++)visited[i]=true; paint(8,null); est.textContent='Las ocho fases, con tres regresos'; }
-  else { step(); setInterval(step,1500); }
+  if(reduce){ for(var i=1;i<=8;i++)visited[i]=true; setP({x:X[7]-6,y:244},{x:94,y:Y[7]-6}); paint(8,null,'Las ocho fases, con tres regresos'); }
+  else { step(); }
 
   /* formulario: abre el correo con los datos */
   var form=document.getElementById('form'), ok=document.getElementById('ok');
