@@ -297,6 +297,158 @@ footer a{text-decoration:none;border-bottom:1px solid var(--gris)}
 footer .d{display:flex;flex-wrap:wrap;gap:6px 26px}
 footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid #3a3a37;padding-top:20px;margin-top:6px}
 
+/* celular: escala y ritmo */
+@media (max-width:560px){
+ :root{--pad:20px}
+ html{scroll-padding-top:64px}
+ body{font-size:16px;line-height:1.55}
+ section{padding:56px 0}
+ .eyebrow{font-size:11px;letter-spacing:.14em;margin-bottom:14px}
+ h2{font-size:28px;line-height:1.12}
+ h3{font-size:19px}
+ .lead{font-size:17px;line-height:1.5}
+ .sec-head{gap:14px;margin-bottom:32px}
+ header.top .wrap{height:56px}
+ header.top svg.logo{height:17px}
+ header.top .btn{padding:9px 14px;font-size:13px;gap:10px}
+ .hero .wrap{padding-top:calc(56px + 30px)!important}
+ .hero{padding-bottom:44px}
+ .hero h1{font-size:36px;line-height:1.08;max-width:12ch}
+ .hero .fila{margin-top:16px;gap:24px}
+ .hero .cta{flex-direction:column;gap:10px}
+ .hero .cta .btn{justify-content:center;width:100%;padding:16px 20px;font-size:15px}
+ .perfil{margin-top:30px;gap:10px}
+ .perfil-t{font-size:11px;letter-spacing:.14em}
+ .perfil ul{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+ .perfil li{display:flex}
+ .perfil a{font-size:13px;line-height:1.25;padding:10px 12px;width:100%}
+ .prueba{font-size:13px;margin-top:22px;padding-top:14px}
+ .red{margin-top:30px;padding-top:20px}
+ .netv{max-width:290px;margin:0 auto}
+ .riesgos div{padding:18px 0 2px!important}
+ .riesgos div+div{margin-top:14px!important}
+ .riesgos b{font-size:11px;margin-bottom:8px}
+ .ancla{font-size:22px;margin-top:36px}
+ .grupo-t{font-size:11px;letter-spacing:.14em;margin-bottom:12px}
+ .ingesta{padding:16px;margin-bottom:32px;font-size:15px}
+ .ingesta b{font-size:11px}
+ .fases{margin-bottom:32px}
+ .fase{padding:16px 16px 18px;display:grid;grid-template-columns:30px 1fr;column-gap:8px;row-gap:2px;min-height:0}
+ .fase>*{grid-column:2}
+ .fase .n{grid-column:1;grid-row:1;padding-top:5px;font-size:12px}
+ .fase h3{font-size:20px}
+ .fase .q{font-size:15px;min-height:0;line-height:1.35}
+ .fase .e{font-size:13px;padding-top:10px;margin-top:8px;line-height:1.4}
+ .fase .e b{font-size:10px;margin-bottom:2px}
+ .regresos{gap:16px}.regresos div{font-size:15px}
+ .regresos b{font-size:11px;margin-bottom:4px}
+ .veredictos{margin-bottom:40px}
+ .ver{padding:22px 20px 24px;gap:8px}
+ .ver .k{font-size:11px}
+ .ver h3{font-size:26px}.ver p{font-size:15px}
+ .dos{gap:36px}
+ .dos h3{font-size:21px!important}
+ .llaves li{padding:11px 0;font-size:16px}
+ .etiquetas{margin-top:20px}.tag{font-size:13px;padding:6px 10px}
+ .dos .muted{font-size:14px!important}
+ .ficha{padding:18px 18px}.ficha table{font-size:14px}.ficha td{padding:10px 0}.ficha .big{font-size:22px}.ficha .nota{font-size:12px}
+ .serv tr{padding:18px 0}.serv td{font-size:15px}
+ .serv td:first-child{font-size:22px}
+ .serv td::before{font-size:10px;margin-top:6px}
+ .serv-nota{font-size:14px;margin-top:16px}
+ .aud div{padding:22px 20px 24px}
+ .aud h3{font-size:22px;margin-bottom:6px}.aud .trae{font-size:14px;margin-bottom:10px}.aud .oir{font-size:16px;margin-bottom:12px}
+ .aud .entra{font-size:11px}.aud .entra b{font-size:14px}
+ .dos-alc{gap:32px}
+ .alc h3{font-size:11px;margin-bottom:12px}
+ .alc li{font-size:15px;padding:10px 0}
+ .ia{font-size:16px;margin-top:32px;padding-left:16px}
+ .nos{gap:20px}.nos h3{font-size:20px;margin-bottom:6px}.nos p{font-size:15px}
+ .nos div{padding-top:14px}
+ .firma-bloque{margin-top:36px;padding-top:22px;gap:16px}
+ .firma-bloque p{font-size:14px}
+ .contacto{gap:32px}
+ #contacto h2{font-size:28px}
+ .datos{font-size:16px;margin-top:20px;line-height:1.8}
+ .aviso{font-size:12px}
+ .f label{font-size:11px}
+ .f input,.f select{font-size:17px;padding:10px 0 12px}
+ .consent label{font-size:13px}
+ .enviar{margin-top:22px}
+ .enviar .btn{width:100%;justify-content:center}
+ footer{padding:32px 0}
+}
+
+/* celular, versión esencial (C). "Ver todo aquí" agrega .completo y muestra la página entera */
+.solo-movil,.barra{display:none}
+.c-par{display:contents}
+.consent .mv{display:none}
+@media (max-width:560px){
+ .c-par{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+ .c-par .f{min-width:0}
+ .f{padding:0}
+ .f label{padding-top:9px;font-size:10.5px}
+ .f input,.f select{font-size:16px;padding:5px 0 9px}
+ .consent{margin-top:14px;gap:8px}
+ .consent label{font-size:12.5px;line-height:1.4;gap:10px}
+ .consent input{margin-top:2px}
+ .consent .dk{display:none}.consent .mv{display:inline}
+ .enviar{margin-top:16px}
+ .enviar .aviso{display:none}
+ #contacto h2{font-size:26px}
+ html:not(.completo) section{padding:44px 0}
+ html:not(.completo) .sec-head{margin-bottom:22px}
+ html:not(.completo) .c-ocultar{display:none!important}
+ html:not(.completo) .solo-movil{display:block}
+ .hero .red,.hero .btn-line{display:none}
+ .hero{padding-bottom:36px}
+ .perfil{flex-direction:column;align-items:flex-start;margin-top:26px}
+ .perfil ul{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none;width:calc(100% + 2*var(--pad))}
+ .perfil ul::-webkit-scrollbar{display:none}
+ .perfil a{white-space:nowrap}
+ .prueba{flex-direction:column;gap:6px}
+ html:not(.completo) #problema .ancla{margin-top:0;font-size:22px}
+ html:not(.completo) #problema .sec-head{margin-bottom:14px}
+ .c-fases{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--carbon);border:1px solid var(--carbon)}
+ .c-fases li{background:var(--marfil);padding:12px;display:flex;gap:10px;align-items:baseline;font-size:16px}
+ .c-fases li b{font-weight:300;font-size:11px;letter-spacing:.1em;color:var(--gris)}
+ .c-fases li.s{background:#B4B79E}
+ .c-leyenda{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);margin-top:10px}
+ html:not(.completo) .veredictos{grid-template-columns:repeat(3,1fr);margin-bottom:0}
+ html:not(.completo) .ver{min-height:0;padding:16px 10px;gap:4px}
+ html:not(.completo) .ver .k,html:not(.completo) .ver p{display:none}
+ html:not(.completo) .ver h3{font-size:17px;line-height:1.15}
+ .c-nota{font-size:14px;color:var(--piedra);margin-top:14px}
+ .c-serv{list-style:none;margin:0;padding:0;border-top:1px solid #8d9174}
+ .c-serv li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px solid #8d9174}
+ .c-serv li span{font-size:20px;font-weight:300}
+ .c-serv li em{font-style:normal;font-size:14px;color:var(--piedra);white-space:nowrap}
+ html:not(.completo) .aud{display:block;background:none;border:0;border-top:1px solid var(--carbon)}
+ html:not(.completo) .aud>div{padding:13px 0;border-bottom:1px solid var(--piedra);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+ html:not(.completo) .aud h3{font-size:18px;margin:0}
+ html:not(.completo) .aud .trae,html:not(.completo) .aud .oir{display:none}
+ html:not(.completo) .aud .entra{font-size:0;text-align:right}
+ html:not(.completo) .aud .entra b{font-size:13px;margin:0;font-weight:400;color:var(--gris)}
+ html:not(.completo) .aud .entra b+b{display:none}
+ html:not(.completo) .nos{grid-template-columns:repeat(3,1fr);gap:10px}
+ html:not(.completo) .nos p{display:none}
+ html:not(.completo) .nos h3{font-size:15px}
+ html:not(.completo) .firma-bloque{margin-top:24px}
+ html:not(.completo) .contacto{gap:20px}
+ #contacto .solo-movil.lead{margin-top:14px;font-size:16px}
+ #contacto .solo-movil.aviso{margin-top:8px}
+ .c-escritorio{padding:18px var(--pad);background:var(--piedra);font-size:13px;line-height:1.45;color:var(--carbon)}
+ html:not(.completo) .c-escritorio{display:flex;gap:12px;align-items:center}
+ .c-escritorio i{width:22px;height:15px;border:1.5px solid var(--carbon);border-radius:2px;flex:none;position:relative}
+ .c-escritorio i::after{content:"";position:absolute;left:5px;right:5px;bottom:-5px;height:1.5px;background:var(--carbon)}
+ .c-escritorio a{color:inherit}
+ .barra{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--carbon);padding:10px 20px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;border-top:1px solid #3a3a37;transition:transform .3s}
+ .barra.fuera{transform:translateY(110%)}
+ .barra a{flex:1;justify-content:center;padding:14px 16px;font-size:15px}
+ .barra span{font-size:11px;color:var(--piedra);letter-spacing:.06em;line-height:1.3;width:84px}
+ footer{padding-bottom:96px}
+}
+
 /* aparición */
 .js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
@@ -380,9 +532,9 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">El riesgo</p><h2 class="rv">¿Qué conviene construir? Defínelo antes de invertir.</h2></div>
-      <p class="lead rv">Un mal proyecto sale más caro que un buen terreno. Casi siempre el costo aparece después de comprar, de diseñar o de empezar a construir.</p>
+      <p class="lead rv c-ocultar">Un mal proyecto sale más caro que un buen terreno. Casi siempre el costo aparece después de comprar, de diseñar o de empezar a construir.</p>
     </div>
-    <div class="riesgos rv">
+    <div class="riesgos rv c-ocultar">
       <div><b>01</b><p>Copiar la tendencia sin razón es el camino más corto a una mala inversión.</p></div>
       <div><b>02</b><p>Cada terreno tiene un equilibrio entre lo que cuesta y lo que puede dejar. Lo encontramos antes de construir.</p></div>
       <div><b>03</b><p>El tiempo es dinero. Un terreno sin definir también cuesta.</p></div>
@@ -399,30 +551,31 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       <p class="lead rv">Cada fase entrega a la siguiente. Las cuatro primeras producen el dictamen; las cuatro últimas llevan el proyecto viable hasta la obra.</p>
     </div>
 
-    <div class="ingesta rv"><b>Fase 0 · Ingesta</b><span>¿Tomamos el encargo y con qué alcance? Se abre la ficha viva del predio: dirección, superficie y precio.</span></div>
+    <div class="ingesta rv c-ocultar"><b>Fase 0 · Ingesta</b><span>¿Tomamos el encargo y con qué alcance? Se abre la ficha viva del predio: dirección, superficie y precio.</span></div>
 
-    <p class="grupo-t">Fases 1 a 4 · El dictamen</p>
-    <div class="fases rv">
+    <p class="grupo-t c-ocultar">Fases 1 a 4 · El dictamen</p>
+    <div class="fases rv c-ocultar">
       <article class="fase"><span class="n">01</span><h3>Normatividad</h3><p class="q">¿Qué se puede construir?</p><p class="e"><b>Entrega</b>Usos, COS, CUS, alturas, restricciones y cuánto se puede construir.</p></article>
       <article class="fase"><span class="n">02</span><h3>Mercado</h3><p class="q">¿Qué se vende, a qué ritmo y a qué precio?</p><p class="e"><b>Entrega</b>Comparables, precio por m², ritmo de venta y competencia.</p></article>
       <article class="fase"><span class="n">03</span><h3>Vocación</h3><p class="q">¿Qué conviene construir aquí?</p><p class="e"><b>Entrega</b>Uso recomendado y programa arquitectónico.</p></article>
       <article class="fase"><span class="n">04</span><h3>Finanzas</h3><p class="q">¿Cuánto deja?</p><p class="e"><b>Entrega</b>Corrida financiera que empieza por el terreno, utilidad, TIR y escenarios.</p></article>
     </div>
 
-    <p class="grupo-t">Fases 5 a 8 · Del dictamen a la obra</p>
-    <div class="fases sec rv">
+    <p class="grupo-t c-ocultar">Fases 5 a 8 · Del dictamen a la obra</p>
+    <div class="fases sec rv c-ocultar">
       <article class="fase"><span class="n">05</span><h3>Narrativa</h3><p class="q">¿Cómo se cuenta el proyecto?</p><p class="e"><b>Entrega</b>Concepto, nombre e imagen del proyecto.</p></article>
       <article class="fase"><span class="n">06</span><h3>Capital</h3><p class="q">¿Cómo se financia?</p><p class="e"><b>Entrega</b>Estructura de capital, argumento para inversionistas y carpeta para comité, banco o socio.</p></article>
       <article class="fase"><span class="n">07</span><h3>Marketing</h3><p class="q">¿Cómo se vende?</p><p class="e"><b>Entrega</b>Estrategia comercial y de preventa.</p></article>
       <article class="fase"><span class="n">08</span><h3>Obra</h3><p class="q">¿Cómo se construye en tiempo y costo?</p><p class="e"><b>Entrega</b>Plan de obra: programa y presupuesto contra el modelo.</p></article>
     </div>
 
-    <p class="grupo-t">Las fases se comunican</p>
-    <div class="regresos rv">
+    <p class="grupo-t c-ocultar">Las fases se comunican</p>
+    <div class="regresos rv c-ocultar">
       <div><b>Regreso 1</b>Si la vocación propone un uso distinto, regresa a Normatividad para verificarlo.</div>
       <div><b>Regreso 2</b>Si los números no cierran, Finanzas regresa a Vocación para ajustar el programa.</div>
       <div><b>Regreso 3</b>Si la estrategia comercial no encaja con lo que el mercado compra, Marketing regresa a Mercado.</div>
     </div>
+    <div class="solo-movil" aria-hidden="true"><ol class="c-fases"><li><b>01</b>Normatividad</li><li><b>02</b>Mercado</li><li><b>03</b>Vocación</li><li><b>04</b>Finanzas</li><li class="s"><b>05</b>Narrativa</li><li class="s"><b>06</b>Capital</li><li class="s"><b>07</b>Marketing</li><li class="s"><b>08</b>Obra</li></ol><div class="c-leyenda"><span>1–4 · El dictamen</span><span>5–8 · Hasta la obra</span></div></div>
   </div>
 </section>
 
@@ -431,7 +584,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">El dictamen</p><h2 class="rv">Analiza. Luego avanza, ajusta o detente.</h2></div>
-      <p class="lead rv">Después de la fase 4, el dictamen dice viable, requiere ajuste o no viable. Si no es viable, ahí se detiene y el cliente ahorra el resto.</p>
+      <p class="lead rv c-ocultar">Después de la fase 4, el dictamen dice viable, requiere ajuste o no viable. Si no es viable, ahí se detiene y el cliente ahorra el resto.</p>
     </div>
 
     <div class="veredictos rv">
@@ -439,8 +592,9 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       <div class="ver v2"><span class="k">Dictamen</span><h3>Requiere ajuste</h3><p>Hay camino. Se dice qué cambiar y se vuelve a probar.</p></div>
       <div class="ver v3"><span class="k">Dictamen</span><h3>No viable</h3><p>Ninguna hipótesis sostiene el riesgo. Se recomienda detener, y eso también es un resultado.</p></div>
     </div>
+    <p class="c-nota solo-movil">Si no es viable, ahí se detiene y pagas solo el dictamen.</p>
 
-    <div class="dos">
+    <div class="dos c-ocultar">
       <div class="rv">
         <h3 style="font-size:clamp(24px,2.6vw,34px);font-weight:300;line-height:1.2;max-width:22em">Es viable cuando las cuatro llaves abren, también en el escenario conservador.</h3>
         <ul class="llaves">
@@ -475,9 +629,9 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Servicios</p><h2 class="rv">Tres formas de contratar. Empieza por lo que tu terreno necesita hoy.</h2></div>
-      <p class="lead rv">Las cuatro primeras fases dicen qué construir; las cuatro últimas, cómo. Cada forma termina en una decisión.</p>
+      <p class="lead rv c-ocultar">Las cuatro primeras fases dicen qué construir; las cuatro últimas, cómo. Cada forma termina en una decisión.</p>
     </div>
-    <table class="serv rv">
+    <table class="serv rv c-ocultar">
       <thead><tr><th scope="col">Forma de contratar</th><th scope="col">Incluye</th><th scope="col">Termina en</th><th scope="col">Plazo propuesto</th></tr></thead>
       <tbody>
         <tr><td>Dictamen</td><td data-l="Incluye">Fases 1 a 4: normatividad, mercado, vocación y finanzas</td><td data-l="Termina en">Qué construir, cuánto deja o por qué no hacerlo</td><td class="plazo" data-l="Plazo propuesto">2 a 3 semanas</td></tr>
@@ -485,8 +639,9 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
         <tr><td>Del terreno a la obra</td><td data-l="Incluye">Las ocho fases, de la norma al plan de obra</td><td data-l="Termina en">Con quién, cuándo y cómo ejecutar</td><td class="plazo" data-l="Plazo propuesto">Por etapas</td></tr>
       </tbody>
     </table>
-    <p class="serv-nota rv">La narrativa arranca solo si el dictamen sale viable o con ajuste. Si no, se detiene ahí y pagas solo el dictamen.</p>
-    <p class="serv-nota rv"><b>¿Ya tienes un proyecto?</b> Lo ponemos a prueba antes de invertir: <b>Prueba de proyecto</b>, con las fases 1 a 4 sobre tu propuesta. Termina en entrar, ajustar o descartar. 2 a 3 semanas.</p>
+    <ul class="c-serv solo-movil"><li><span>Dictamen</span><em>2 a 3 semanas</em></li><li><span>Dictamen y narrativa</span><em>5 a 6 semanas</em></li><li><span>Del terreno a la obra</span><em>Por etapas</em></li><li><span>Prueba de proyecto</span><em>2 a 3 semanas</em></li></ul>
+    <p class="serv-nota rv c-ocultar">La narrativa arranca solo si el dictamen sale viable o con ajuste. Si no, se detiene ahí y pagas solo el dictamen.</p>
+    <p class="serv-nota rv c-ocultar"><b>¿Ya tienes un proyecto?</b> Lo ponemos a prueba antes de invertir: <b>Prueba de proyecto</b>, con las fases 1 a 4 sobre tu propuesta. Termina en entrar, ajustar o descartar. 2 a 3 semanas.</p>
     <p class="serv-nota rv">Honorarios por predio, según alcance. Los plazos dependen de la información disponible.</p>
   </div>
 </section>
@@ -496,7 +651,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Para quién</p><h2 class="rv">La misma pregunta, cuatro puntos de partida.</h2></div>
-      <p class="lead rv">¿Qué hago con este terreno? Llega el propietario, el desarrollador, el inversionista y quien tiene un encargo.</p>
+      <p class="lead rv c-ocultar">¿Qué hago con este terreno? Llega el propietario, el desarrollador, el inversionista y quien tiene un encargo.</p>
     </div>
     <div class="aud rv">
       <div id="pq-propietario"><h3>Propietario privado</h3><p class="trae">Trae un terreno heredado o comprado, sin plan.</p><p class="oir">Qué vale su terreno según lo que se puede hacer en él.</p><p class="entra">Entra por <b>Dictamen</b>; si quiere vender o asociarse, por <b>Dictamen y narrativa</b></p></div>
@@ -512,9 +667,9 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Alcance</p><h2 class="rv">Un dictamen no sustituye un avalúo ni una licencia.</h2></div>
-      <p class="lead rv">Estos límites van escritos en cada propuesta.</p>
+      <p class="lead rv c-ocultar">Estos límites van escritos en cada propuesta.</p>
     </div>
-    <div class="dos-alc rv">
+    <div class="dos-alc rv c-ocultar">
       <div class="alc"><h3>Entregamos</h3>
         <ul>
           <li>Un dictamen con razones, riesgos y supuestos a la vista.</li>
@@ -533,7 +688,8 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
         </ul>
       </div>
     </div>
-    <p class="ia rv">La inteligencia artificial acelera la investigación y los escenarios. El criterio, la verificación y la firma son de personas responsables.</p>
+    <p class="solo-movil" style="font-size:15px;margin-top:-6px">Tampoco sustituye estudios de suelo ni garantiza ventas. Los límites van por escrito en cada propuesta.</p>
+    <p class="ia rv c-ocultar">La inteligencia artificial acelera la investigación y los escenarios. El criterio, la verificación y la firma son de personas responsables.</p>
   </div>
 </section>
 
@@ -542,7 +698,7 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow">Nosotros</p><h2 class="rv">Independientes, con base en Guadalajara.</h2></div>
-      <p class="lead rv">ORDEA firma consultoría y promotoría de proyectos inmobiliarios. Trabaja desde la Zona Metropolitana de Guadalajara y atiende proyectos en todo México.</p>
+      <p class="lead rv c-ocultar">ORDEA firma consultoría y promotoría de proyectos inmobiliarios. Trabaja desde la Zona Metropolitana de Guadalajara y atiende proyectos en todo México.</p>
     </div>
     <div class="nos rv">
       <div><h3>Independencia</h3><p>Si participamos como promotores, lo declaramos por escrito. El dictamen no depende de que el proyecto se haga.</p></div>
@@ -562,14 +718,16 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
     <div>
       <p class="eyebrow">Ficha preliminar sin costo</p>
       <h2 class="rv" style="max-width:13ch">Antes de invertir, escucha lo que tu terreno ya dice.</h2>
-      <p class="lead rv" style="margin-top:24px">Déjanos la dirección, lo que crees que vale y cómo contactarte. En menos de 48 horas te enviamos una ficha preliminar con el contexto del predio, la normativa que probablemente le aplica, tu valor frente a la oferta de la zona y las preguntas que hay que contestar antes de decidir qué construir.</p>
-      <p class="aviso rv" style="margin-top:18px">La ficha es preliminar, informativa y no vinculante. No sustituye el dictamen de usos y destinos ni el Dictamen ORDEA. Cada dato lleva su fuente y su nivel de certeza.</p>
-      <p class="datos rv"><a data-oc="tel" href="#contacto">Ver teléfono</a><br><a data-oc="mail" href="#contacto">Ver correo</a><br><span class="muted">Zona Metropolitana de Guadalajara, Jalisco</span></p>
+      <p class="lead solo-movil">En menos de 48 horas te enviamos una ficha preliminar de tu terreno, sin costo.</p>
+      <p class="aviso solo-movil">Preliminar, informativa y no vinculante.</p>
+      <p class="lead rv c-ocultar" style="margin-top:24px">Déjanos la dirección, lo que crees que vale y cómo contactarte. En menos de 48 horas te enviamos una ficha preliminar con el contexto del predio, la normativa que probablemente le aplica, tu valor frente a la oferta de la zona y las preguntas que hay que contestar antes de decidir qué construir.</p>
+      <p class="aviso rv c-ocultar" style="margin-top:18px">La ficha es preliminar, informativa y no vinculante. No sustituye el dictamen de usos y destinos ni el Dictamen ORDEA. Cada dato lleva su fuente y su nivel de certeza.</p>
+      <p class="datos rv c-ocultar"><a data-oc="tel" href="#contacto">Ver teléfono</a><br><a data-oc="mail" href="#contacto">Ver correo</a><br><span class="muted">Zona Metropolitana de Guadalajara, Jalisco</span></p>
     </div>
     <div class="rv">
       <form id="form" novalidate>
         <div class="f"><label for="ubic">Dirección del terreno</label><input id="ubic" name="ubic" required maxlength="240" placeholder="Calle, número y colonia, o cruce de calles"></div>
-        <div class="f"><label for="muni">Municipio</label>
+        <div class="c-par"><div class="f"><label for="muni">Municipio</label>
           <select id="muni" name="muni" required>
             <option value="">Elige una opción</option>
             <option>Guadalajara</option><option>Zapopan</option><option>San Pedro Tlaquepaque</option>
@@ -577,8 +735,8 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
             <option>Otro municipio de Jalisco</option><option>Fuera de Jalisco</option>
           </select>
         </div>
-        <div class="f"><label for="precio">¿Cuánto vale?</label><input id="precio" name="precio" required inputmode="numeric" placeholder="Valor estimado en pesos"></div>
-        <div class="f"><label for="sup">Superficie aprox.</label><input id="sup" name="sup" inputmode="decimal" placeholder="m² (opcional)"></div>
+        <div class="f"><label for="precio">¿Cuánto vale?</label><input id="precio" name="precio" required inputmode="numeric" placeholder="Valor estimado en pesos"></div></div>
+        <div class="c-par"><div class="f"><label for="sup">Superficie aprox.</label><input id="sup" name="sup" inputmode="decimal" placeholder="m² (opcional)"></div>
         <div class="f"><label for="quien">Soy</label>
           <select id="quien" name="quien">
             <option value="">Elige una opción (opcional)</option>
@@ -589,14 +747,14 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
             <option value="asesor">Asesor o corredor</option>
             <option value="explorando">Sólo estoy explorando</option>
           </select>
-        </div>
+        </div></div>
         <div class="f"><label for="nombre">Nombre</label><input id="nombre" name="nombre" autocomplete="name" required maxlength="120" placeholder="Tu nombre"></div>
         <div class="f"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required maxlength="160" placeholder="Donde recibirás la ficha"></div>
         <div class="f"><label for="tel">Teléfono</label><input id="tel" name="tel" type="tel" autocomplete="tel" required placeholder="10 dígitos"></div>
         <input class="hp" type="text" id="empresa_web" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="consent">
-          <label><input type="checkbox" id="c_datos" required> <span>Leí el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y autorizo el uso de los datos de mi terreno, incluidos su valor y situación patrimonial, para elaborar la ficha y dar seguimiento a mi solicitud.</span></label>
-          <label><input type="checkbox" id="c_boletin"> <span>Quiero recibir el boletín normativo y novedades de ORDEA (opcional).</span></label>
+          <label><input type="checkbox" id="c_datos" required> <span class="mv">Acepto el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y autorizo usar los datos de mi terreno, incluido su valor (dato patrimonial), para elaborar la ficha y darle seguimiento.</span><span class="dk">Leí el <a href="/privacidad/" target="_blank">aviso de privacidad</a> y autorizo el uso de los datos de mi terreno, incluidos su valor y situación patrimonial, para elaborar la ficha y dar seguimiento a mi solicitud.</span></label>
+          <label><input type="checkbox" id="c_boletin"> <span class="mv">Quiero el boletín normativo (opcional).</span><span class="dk">Quiero recibir el boletín normativo y novedades de ORDEA (opcional).</span></label>
         </div>
         <div id="captcha"></div>
         <div class="enviar">
@@ -609,6 +767,9 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
   </div>
 </section>
 </main>
+
+<div class="c-escritorio solo-movil"><i aria-hidden="true"></i><span>Esta es la versión breve. El método fase por fase, la ficha de ejemplo y el alcance completo están en ordea.mx desde tu computadora. <a href="#inicio" id="verTodo">Ver todo aquí</a></span></div>
+<div class="barra" id="barra"><span>Ficha sin costo en 48 h</span><a class="btn btn-solid" href="#contacto" data-evento="cta_barra" style="background:var(--marfil);color:var(--carbon);border-color:var(--marfil)">Enviar mi terreno <i class="sq" aria-hidden="true"></i></a></div>
 
 <footer>
   <div class="wrap">
@@ -730,6 +891,18 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
     setTimeout(step,wait);
   }
   step();
+
+  /* celular: ver todo, barra fija y textos cortos del formulario */
+  var movil=window.matchMedia('(max-width:560px)');
+  var vt=document.getElementById('verTodo');
+  if(vt)vt.addEventListener('click',function(){document.documentElement.classList.add('completo')});
+  var barra=document.getElementById('barra'), fv=document.getElementById('form');
+  if(barra&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){barra.classList.toggle('fuera',e.isIntersecting)})}).observe(fv)}
+  function cortos(){var m=movil.matches,g=function(id){return document.getElementById(id)};
+    g('precio').placeholder=m?'En pesos':'Valor estimado en pesos';g('sup').placeholder=m?'m² · opcional':'m² (opcional)';
+    g('muni').options[0].text=m?'Elige':'Elige una opción';g('quien').options[0].text=m?'Opcional':'Elige una opción (opcional)';
+    document.querySelector('label[for=precio]').textContent=m?'Valor estimado':'¿Cuánto vale?'}
+  cortos(); if(movil.addEventListener)movil.addEventListener('change',cortos);
 
   /* formulario: ficha preliminar.
      FICHA_API vacío = modo puente: la solicitud llega por correo a contacto@ordea.mx.

@@ -40,6 +40,7 @@
       if(a.dataset.oc){ ev('contacto_click', {tipo: a.dataset.oc === 'tel' ? 'telefono' : 'correo'}); return; }
       if(a.dataset.evento === 'cta_hero'){ ev('cta_click', {ubicacion: 'hero'}); return; }
       if(a.dataset.evento === 'cta_hero_servicios'){ ev('cta_click', {ubicacion: 'hero_servicios'}); return; }
+      if(a.dataset.evento === 'cta_barra'){ ev('cta_click', {ubicacion: 'barra_movil'}); return; }
       if(a.closest('header.top') && a.getAttribute('href') === '#contacto'){ ev('cta_click', {ubicacion: 'encabezado'}); }
     }, true);
 
