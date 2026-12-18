@@ -276,6 +276,11 @@ form{display:grid;gap:0;border-top:1px solid var(--carbon)}
 @media (max-width:560px){.f{grid-template-columns:1fr;gap:0}.f label{padding-top:10px}}
 .enviar{display:flex;flex-wrap:wrap;gap:20px;align-items:center;margin-top:30px}
 .aviso{font-size:14px;color:var(--gris);max-width:30em}
+#enviar[disabled]{cursor:default;pointer-events:none}
+#enviar.enviando{background:var(--gris);border-color:var(--gris);color:var(--marfil)}
+#enviar.enviado{background:var(--olivo);border-color:var(--olivo);color:var(--marfil)}
+#enviar.enviando .sq,#enviar.enviado .sq{background:var(--marfil)}
+.f.marcado{border-bottom-color:var(--terracota);transition:border-color .6s}
 #ok{margin-top:18px;font-size:16px;display:none;border:1px solid var(--carbon);padding:14px 18px}
 .consent{display:grid;gap:12px;margin-top:24px}
 .consent label{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--gris);cursor:pointer}
@@ -335,10 +340,10 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
     <div class="perfil">
       <p class="perfil-t">Es para ti si eres</p>
       <ul>
-        <li><a href="#pq-propietario" data-perfil="propietario">Propietario con un terreno sin plan</a></li>
-        <li><a href="#pq-desarrollador" data-perfil="desarrollador">Desarrollador evaluando un predio</a></li>
-        <li><a href="#pq-inversionista" data-perfil="inversionista">Inversionista antes de comprar</a></li>
-        <li><a href="#pq-constructor" data-perfil="constructor">Constructor con un encargo</a></li>
+        <li><a href="#contacto" data-perfil="propietario">Propietario con un terreno sin plan</a></li>
+        <li><a href="#contacto" data-perfil="desarrollador">Desarrollador evaluando un predio</a></li>
+        <li><a href="#contacto" data-perfil="inversionista">Inversionista antes de comprar</a></li>
+        <li><a href="#contacto" data-perfil="constructor">Constructor con un encargo</a></li>
       </ul>
     </div>
     <ul class="prueba">
@@ -738,8 +743,23 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
     var ts=document.createElement('script');ts.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=ordeaCaptcha';ts.async=true;document.head.appendChild(ts);
   }
   function aviso(t){ok.style.display='block';ok.textContent=t}
+  /* perfiles del hero: llevan al formulario y dejan elegido "Soy" */
+  var PERFIL={propietario:'propietario',desarrollador:'desarrollador',inversionista:'inversionista',constructor:'desarrollador'};
+  document.querySelectorAll('[data-perfil]').forEach(function(a){a.addEventListener('click',function(){
+    var q=document.getElementById('quien'), val=PERFIL[a.getAttribute('data-perfil')];
+    if(q&&val){q.value=val;var f=q.closest('.f');if(f){f.classList.add('marcado');setTimeout(function(){f.classList.remove('marcado')},2500)}}
+  })});
+  /* envío único: al enviar, el botón se bloquea y cambia de color */
+  var enviado=false, TXT=btn.firstChild.nodeValue;
+  function boton(estado,txt){btn.classList.remove('enviando','enviado');if(estado){btn.classList.add(estado);btn.disabled=true}else{btn.disabled=false}btn.firstChild.nodeValue=(txt||TXT)+' '}
+  function listo(correo){
+    form.querySelectorAll('.f,.consent,#captcha,.enviar .aviso').forEach(function(x){x.style.display='none'});
+    boton('enviado','Ficha solicitada');
+    aviso('Recibido. Tu ficha preliminar llega a '+correo+' en menos de 48 horas. Si no la ves, revisa spam o escribe a '+MAIL+'.');
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
+    if(enviado)return;
     var v=function(id){return (document.getElementById(id).value||'').trim()};
     var tel=v('tel').replace(/\D/g,'').replace(/^52/,''), valor=Number(num(v('precio')).split('.')[0]);
     if(v('empresa_web'))return;
@@ -751,17 +771,19 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
     if(tel.length!==10)return aviso('El teléfono debe tener 10 dígitos.');
     if(!document.getElementById('c_datos').checked)return aviso('Para elaborar la ficha necesitamos tu autorización en la primera casilla.');
     var origen=(window.sessionStorage&&sessionStorage.getItem('ordea_origen'))||'';
+    var clave=(v('correo')+'|'+v('ubic')).toLowerCase();
+    try{if(sessionStorage.getItem('ordea_enviado')===clave){enviado=true;return listo(v('correo'))}}catch(_){}
+    enviado=true; boton('enviando','Enviando…');
+    var guarda=function(){try{sessionStorage.setItem('ordea_enviado',clave)}catch(_){}};
     if(FICHA_API){
-      btn.disabled=true;
       fetch(FICHA_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
         direccion:v('ubic'),municipio:v('muni'),valor:valor,superficie:Number(num(v('sup')))||null,rol:v('quien')||null,
         nombre:v('nombre'),correo:v('correo').toLowerCase(),telefono:tel,c_aviso:true,c_patrimonial:true,
         c_boletin:document.getElementById('c_boletin').checked,empresa_web:'',
         turnstile:(window.turnstile&&window.turnstile.getResponse())||'',origen:location.href,utm:origen})})
       .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'');return j})})
-      .then(function(){form.querySelectorAll('.f,.consent,.enviar,#captcha').forEach(function(x){x.style.display='none'});
-        aviso('Recibido. Tu ficha preliminar llega a '+v('correo')+' en menos de 48 horas. Si no la ves, revisa spam o escribe a '+MAIL+'.')})
-      .catch(function(x){btn.disabled=false;aviso((x&&x.message)||'No pudimos registrar tu terreno. Intenta de nuevo o escribe a '+MAIL+'.')});
+      .then(function(){guarda();listo(v('correo'))})
+      .catch(function(x){enviado=false;boton();aviso((x&&x.message)||'No pudimos registrar tu terreno. Intenta de nuevo o escribe a '+MAIL+'.')});
       return;
     }
     /* Modo puente: la solicitud llega por correo a contacto@ordea.mx (FormSubmit). Si falla, abre el correo del visitante. */
@@ -772,14 +794,13 @@ footer small{color:var(--piedra);font-size:13px;width:100%;border-top:1px solid 
       'Nombre':v('nombre'),'Correo':v('correo'),'Teléfono':tel,
       'Consentimiento datos patrimoniales':'Sí, '+new Date().toLocaleString('es-MX',{timeZone:'America/Mexico_City'}),
       'Boletín':document.getElementById('c_boletin').checked?'Sí':'No','Origen de la visita':origen||'sin dato'};
-    btn.disabled=true;
     fetch('https://formsubmit.co/ajax/'+MAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(datos)})
     .then(function(r){return r.json()}).then(function(j){
       if(String(j.success)!=='true')throw new Error();
-      form.querySelectorAll('.f,.consent,.enviar,#captcha').forEach(function(x){x.style.display='none'});
-      aviso('Recibido. Tu ficha preliminar llega a '+v('correo')+' en menos de 48 horas. Si no la ves, revisa spam o escribe a '+MAIL+'.');
+      guarda();listo(v('correo'));
     }).catch(function(){
-      btn.disabled=false;
+      /* no se reactiva: evita envíos repetidos; el respaldo es el correo del visitante */
+      guarda();boton('enviado','Enviado por correo');
       var cuerpo=Object.keys(datos).filter(function(k){return k.charAt(0)!=='_'}).map(function(k){return k+': '+datos[k]}).join('\n');
       aviso('No pudimos enviarlo desde la página; abrimos tu correo con los datos listos. Si no se abrió, escribe a '+MAIL+'.');
       window.location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(datos._subject)+'&body='+encodeURIComponent(cuerpo);
